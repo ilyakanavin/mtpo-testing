@@ -1,4 +1,4 @@
-"""Правила качества данных, записанные средствами Pandera (вариант для polars)."""
+# правила в Pandera (вариант для polars)
 import pandera.polars as pa
 import polars as pl
 
@@ -13,12 +13,12 @@ def version():
 
 
 def _col(rule_id, make_expr):
-    """Своя проверка столбца: make_expr получает столбец и возвращает логическое выражение."""
+    # своя проверка одного столбца
     return pa.Check(lambda data: data.lazyframe.select(make_expr(pl.col(data.key))), name=rule_id)
 
 
 def _frame(rule_id, expr):
-    """Своя проверка всей таблицы (несколько столбцов сразу)."""
+    # своя проверка сразу по нескольким столбцам
     return pa.Check(lambda data: data.lazyframe.select(expr), name=rule_id)
 
 
@@ -27,7 +27,6 @@ def _in_duration(col):
 
 
 def build_schemas(stage, frames):
-    """Возвращает {имя набора: схема pandera} для этапа."""
     if stage == "E":
         return {
             "pages": pa.DataFrameSchema({
@@ -86,8 +85,8 @@ def build_schemas(stage, frames):
     raise ValueError(stage)
 
 
-# Встроенные проверки pandera в отчёте называются по-своему (not_nullable, in_range(...)),
-# поэтому сопоставляются с общими правилами по набору, столбцу и виду проверки.
+# встроенные проверки pandera называет по-своему (not_nullable, in_range(...)),
+# поэтому правило ищем по таблице, столбцу и виду проверки
 BUILTIN = {
     ("pages", "has_trips", "range"): "E1_structure_trips",
     ("pages", "n_records", "range"): "E1_structure_trips",
@@ -105,7 +104,7 @@ BUILTIN = {
     ("demand", "station_id", "null"): "L4_complete_station",
     ("demand", "hour_ts", "null"): "L5_complete_hour",
     ("kpi", "first_trip_ts", "null"): "L6_complete_first_trip",
-    # встроенная проверка по списку значений: так правило может записать LLM
+    # isin - на случай, если так напишет LLM
     ("fact_trip", "departure_station_id", "isin"): "T5_ref_departure_station",
     ("fact_trip", "return_station_id", "isin"): "T6_ref_return_station",
 }
@@ -133,7 +132,7 @@ def _rule_id(frame, column, check, rule_ids):
 
 
 def validate(schemas, frames, rule_ids):
-    """Проверяет наборы этапа. Возвращает ({правило: число строк-нарушений}, родной отчёт)."""
+    # возвращает число плохих строк по правилам и сырой отчёт библиотеки
     counts, native = {}, []
     for name, schema in schemas.items():
         try:
@@ -148,6 +147,6 @@ def validate(schemas, frames, rule_ids):
                 rid = _rule_id(name, col, check, rule_ids)
                 native.append({"frame": name, "column": col, "check": check, "rows": n, "rule": rid})
                 if rid:
-                    # E1 описан двумя проверками столбцов одной страницы: берём наибольшее
+                    # E1 - это две проверки одной страницы, берём большее
                     counts[rid] = max(counts.get(rid, 0), n) if rid.startswith("E1") else counts.get(rid, 0) + n
     return counts, native

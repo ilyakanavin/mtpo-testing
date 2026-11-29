@@ -1,4 +1,4 @@
-"""Те же правила качества данных, записанные средствами Dataframely."""
+# правила в Dataframely
 import dataframely as dy
 import polars as pl
 
@@ -12,7 +12,6 @@ def version():
 
 
 def build_schemas(stage, frames):
-    """Возвращает {имя набора: класс-схема dataframely} для этапа."""
     if stage == "E":
         class Pages(dy.Schema):
             has_trips = dy.Int64(nullable=False, min=1)
@@ -77,7 +76,7 @@ def build_schemas(stage, frames):
     raise ValueError(stage)
 
 
-# Имена встроенных правил dataframely -> идентификатор общего правила
+# как dataframely называет встроенные правила -> наше правило
 BUILTIN = {
     ("pages", "has_trips|min"): "E1_structure_trips",
     ("pages", "n_records|min"): "E1_structure_trips",
@@ -104,7 +103,7 @@ BUILTIN = {
 
 
 def validate(schemas, frames, rule_ids):
-    """Проверяет наборы этапа. Возвращает ({правило: число строк-нарушений}, родной отчёт)."""
+    # возвращает число плохих строк по правилам и сырой отчёт библиотеки
     counts, native = {}, []
     for name, schema in schemas.items():
         df = frames[name].select(schema.column_names())

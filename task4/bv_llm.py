@@ -1,9 +1,5 @@
-"""Блок с LLM: модель пишет схему проверки по описанию правил, схема сверяется с эталоном.
-
-Вопрос блока: одинаково ли хорошо LLM пишет схемы для Pandera и для Dataframely.
-Схема, которую вернула модель, выполняется на базовом наборе и на 21 ветке с дефектами (этап T).
-Ответ сравнивается с эталонным числом строк-нарушений по каждому из 9 правил.
-"""
+# блок с LLM: модель пишет схему по описанию правил, мы сверяем её с эталоном
+# на базовом наборе и 21 ветке с дефектами (этап T)
 import os
 import re
 import time
@@ -77,7 +73,7 @@ def build_prompt(tool):
 
 
 def extract_code(text):
-    """Достаёт код из ответа модели: содержимое блока ```python или весь ответ, если блока нет."""
+    # код из ответа: блок ```python, а если его нет - весь ответ
     blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text or "", flags=re.S)
     if blocks:
         return max(blocks, key=len).strip()
@@ -85,7 +81,7 @@ def extract_code(text):
 
 
 def load_t_datasets(work_dir="work"):
-    """Таблицы этапа T, сохранённые экспериментом: базовый набор и ветки DDS. Вместе с эталонным ответом."""
+    # таблицы этапа T, которые сохранил эксперимент, и эталонный ответ к ним
     root, out = os.path.join(work_dir, "T"), []
     for name in sorted(os.listdir(root)):
         folder = os.path.join(root, name)
@@ -98,7 +94,7 @@ def load_t_datasets(work_dir="work"):
 
 
 def evaluate(code, tool, datasets):
-    """Выполняет код модели и сверяет результат схемы с эталоном на всех наборах."""
+    # запускаем код модели и сверяем схему с эталоном на всех наборах
     ids = rule_ids("T")
     res = {"has_code": bool(code), "ran": False, "exact_all": False, "rules_exact": 0,
            "wrong_rules": ids, "unmapped": 0, "error": None}
@@ -107,7 +103,7 @@ def evaluate(code, tool, datasets):
         return res
     space = {"DURATION_MIN": DURATION_MIN, "DURATION_MAX": DURATION_MAX}
     try:
-        exec(code, space)                      # код выполняется в среде ноутбука Colab
+        exec(code, space)                      # выполняется прямо в ноутбуке
         build = space["build_schema"]
     except Exception as exc:
         res["error"] = f"код не выполнился: {exc!r}"[:400]
@@ -128,7 +124,7 @@ def evaluate(code, tool, datasets):
 
 
 def make_llm(provider, model, get_api_key):
-    """Создаёт подключение к модели. Ключи отдаёт get_api_key из стандартной ячейки курса."""
+    # ключи берутся через get_api_key из стандартной ячейки курса
     if provider == "gigachat":
         from langchain_gigachat import GigaChat
         return GigaChat(credentials=get_api_key("GIGACHAT_CREDENTIALS"), scope="GIGACHAT_API_PERS",
@@ -140,7 +136,6 @@ def make_llm(provider, model, get_api_key):
 
 
 def run_attempts(provider, models, attempts, get_api_key, datasets, done=None, log=print, pause=1.0):
-    """Просит каждую модель написать схему для каждого средства attempts раз."""
     out = list(done or [])
     seen = {(a["model"], a["tool"], a["attempt"]) for a in out}
     for model in models:

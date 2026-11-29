@@ -1,10 +1,6 @@
-"""Упрощённый конвейер стенда: источник -> STG -> DDS -> MART, всё в памяти.
-
-STG  - сырые ответы источника: список страниц, как JSON из API.
-DDS  - нормализованные таблицы: поездки (fact_trip), станции, даты.
-MART - витрины: спрос по часам и показатели станций.
-Здесь же внесение дефектов в STG и DDS.
-"""
+# конвейер в памяти: источник -> STG -> DDS -> MART
+# STG - страницы, как JSON из API; DDS - поездки, станции, даты; MART - витрины
+# здесь же внесение дефектов
 import copy
 import random
 import zlib
@@ -14,7 +10,7 @@ import polars as pl
 from bv_rules import DURATION_MAX, DURATION_MIN
 
 TS_FORMAT = "%Y-%m-%dT%H:%M:%S"
-# названия столбцов в файлах HSL -> ключи записей, с которыми работает конвейер
+# столбцы файлов HSL -> наши названия
 TRIP_FIELDS = {
     "trip_id": "trip_id",
     "Departure": "departure",
@@ -27,10 +23,10 @@ TRIP_FIELDS = {
 REC_COLS = list(TRIP_FIELDS.values())
 
 
-# ---------- источник ----------
+# источник
 
 def read_source(folder):
-    """Читает trips.csv и stations.csv. Все поля поездок остаются строками, как в источнике."""
+    # все поля поездок остаются строками, как в источнике
     trips = pl.read_csv(f"{folder}/trips.csv", infer_schema_length=0).rename(TRIP_FIELDS)
     raw = pl.read_csv(f"{folder}/stations.csv", infer_schema_length=0)
     raw = raw.rename({c: c.lstrip("﻿") for c in raw.columns})
@@ -46,7 +42,7 @@ def read_source(folder):
 
 
 def _ts(name):
-    """Время из текста. В источнике встречается и запись без времени: только дата."""
+    # в источнике бывает дата без времени, поэтому два формата
     col = pl.col(name)
     return pl.coalesce(col.str.to_datetime(TS_FORMAT, strict=False),
                        col.str.to_datetime("%Y-%m-%d", strict=False))
@@ -57,7 +53,7 @@ def _duration():
 
 
 def clean_trips(trips, stations):
-    """Оставляет поездки, которые проходят все правила. Это очищенный (эталонный) набор."""
+    # оставляем только поездки без нарушений - это очищенный набор
     known = stations["station_id"].to_list()
     ok = (
         pl.all_horizontal([pl.col(c).is_not_null() for c in REC_COLS])
@@ -71,7 +67,7 @@ def clean_trips(trips, stations):
 
 
 def scale_trips(trips, n):
-    """Набор из n поездок. Если поездок не хватает, набор повторяется с новыми номерами."""
+    # если поездок меньше n, повторяем набор с новыми номерами
     if n <= trips.height:
         return trips.head(n)
     parts, k = [], 0
@@ -83,10 +79,10 @@ def scale_trips(trips, n):
     return pl.concat(parts).head(n)
 
 
-# ---------- STG ----------
+# STG
 
 def make_stg(trips, page_size=20000):
-    """Режет поездки на страницы, как их отдаёт API: {"page": n, "trips": [...]}."""
+    # режем на страницы, как их отдаёт API: {"page": n, "trips": [...]}
     pages = []
     for i, start in enumerate(range(0, max(trips.height, 1), page_size)):
         pages.append({"page": i, "trips": trips.slice(start, page_size).to_dicts()})
@@ -98,7 +94,7 @@ STG_ACTIONS = ["drop_key_trips", "drop_field_trip_id", "drop_field_departure",
 
 
 def mutate_trips(payload, actions, count, rng=None):
-    """Возвращает испорченную копию страницы поездок. Исходная страница не меняется."""
+    # портим копию страницы, исходная не меняется
     rng = rng or random.Random()
     payload = copy.deepcopy(payload)
     arr = payload.get("trips")
@@ -129,13 +125,13 @@ def mutate_trips(payload, actions, count, rng=None):
 
 
 def mutate_stg(pages, actions, count, seed):
-    """Ветка STG: портится первая страница, остальные берутся как есть."""
+    # портится только первая страница
     rng = random.Random(zlib.crc32(f"{seed}:{','.join(actions)}".encode()))
     return [mutate_trips(pages[0], actions, count, rng)] + pages[1:]
 
 
 def stg_frames(pages):
-    """Таблицы этапа E: страницы и записи поездок. Все поля записей - текст."""
+    # таблицы для этапа E, все поля записей - текст
     page_rows, recs = [], []
     for i, page in enumerate(pages):
         trips = page.get("trips")
@@ -149,10 +145,9 @@ def stg_frames(pages):
     return {"pages": pages_df, "records": records}
 
 
-# ---------- DDS ----------
+# DDS
 
 def build_dds(records, stations):
-    """Строит нормализованный слой из записей STG: поездки, станции, даты."""
     fact = records.select(
         pl.col("trip_id").cast(pl.Int64, strict=False),
         _ts("departure").alias("departure_ts"),
@@ -162,7 +157,7 @@ def build_dds(records, stations):
         pl.col("distance_m").cast(pl.Float64, strict=False),
         _duration().alias("duration_s"),
     ).with_columns(pl.col("departure_ts").dt.date().alias("date_key"))
-    # повтор номера поездки не загружается второй раз
+    # повтор номера поездки второй раз не берём
     fact = fact.unique(subset=["trip_id"], keep="first", maintain_order=True)
     dim_date = (fact.filter(pl.col("date_key").is_not_null()).select("date_key").unique()
                 .with_columns(pl.col("date_key").dt.weekday().cast(pl.Int64).alias("dow"))
@@ -185,7 +180,7 @@ DDS_ACTIONS = list(_DDS_SET)
 
 
 def mutate_dds(fact, actions, count, seed):
-    """Ветка DDS: каждое действие портит count поездок. Выбор поездок задан зерном и повторяем."""
+    # каждое действие портит count поездок; какие именно - зависит от seed
     for action in actions:
         if action not in _DDS_SET:
             raise ValueError(f"неизвестное действие DDS: {action}")
@@ -198,7 +193,6 @@ def mutate_dds(fact, actions, count, seed):
 
 
 def dds_frames(dds):
-    """Таблицы этапа T."""
     return {
         "fact_trip": dds["fact_trip"].select("trip_id", "departure_ts", "return_ts", "departure_station_id",
                                              "return_station_id", "distance_m", "duration_s"),
@@ -206,10 +200,10 @@ def dds_frames(dds):
     }
 
 
-# ---------- MART ----------
+# MART
 
 def build_mart(fact, dim_date):
-    """Таблицы этапа L: почасовой спрос по станциям и показатели станции за период."""
+    # две витрины: спрос по часам и показатели станции
     demand = (fact.group_by(pl.col("departure_station_id").alias("station_id"),
                             pl.col("departure_ts").dt.truncate("1h").alias("hour_ts"))
               .agg(pl.len().cast(pl.Int64).alias("rentals"),

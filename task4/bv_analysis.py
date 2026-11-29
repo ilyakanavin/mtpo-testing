@@ -1,4 +1,4 @@
-"""Постобработка: сводные таблицы, проверка статистических гипотез, графики."""
+# таблицы, гипотезы и графики по результатам
 import json
 import os
 
@@ -30,10 +30,10 @@ def ok_runs(runs):
     return runs[runs["status"] != "ERROR"].copy()
 
 
-# ---------- сводные таблицы ----------
+# сводные таблицы
 
 def detection_table(runs, datasets):
-    """По этапам: сколько наборов проверено, в скольких эталон видит нарушения, сколько запусков совпало с эталоном."""
+    # по этапам: сколько наборов и сколько запусков совпало с эталоном
     rows = []
     for stage in STAGES:
         d = datasets[datasets["stage"] == stage]
@@ -49,7 +49,7 @@ def detection_table(runs, datasets):
 
 
 def branch_table(datasets):
-    """Какие ветки с дефектами видны на каждом этапе (по эталону)."""
+    # какие ветки видны на каждом этапе
     d = datasets[datasets["kind"] == "branch"]
     rows = []
     for stage in STAGES:
@@ -60,7 +60,7 @@ def branch_table(datasets):
 
 
 def median_table(runs, dataset):
-    """Медианы показателей по этапам и средствам для одного набора."""
+    # медианы по этапам и средствам
     r = ok_runs(runs)
     r = r[r["dataset"] == dataset]
     cols = [c for c in ("rows_total", "duration_ms", "cpu_ms", "ram_peak_mb", "import_ms", "load_ms") if c in r]
@@ -69,7 +69,6 @@ def median_table(runs, dataset):
 
 
 def volume_table(runs):
-    """Медиана времени проверки по объёму данных."""
     r = ok_runs(runs)
     r = r[r["kind"].isin(["base", "volume"])]
     t = r.groupby(["stage", "rows_total", "tool"])["duration_ms"].median().unstack("tool").reset_index()
@@ -78,10 +77,10 @@ def volume_table(runs):
     return t.round(2).sort_values(["_order", "rows_total"]).drop(columns="_order").reset_index(drop=True)
 
 
-# ---------- гипотезы ----------
+# гипотезы
 
 def _holm(pvalues):
-    """Поправка Холма на множественные сравнения."""
+    # поправка Холма
     p = np.asarray(pvalues, dtype=float)
     order = np.argsort(p)
     adj = np.empty(len(p))
@@ -93,7 +92,7 @@ def _holm(pvalues):
 
 
 def _boot_ci(a, b, n=5000, seed=1):
-    """Доверительный интервал 95 % для разности медиан (a - b), бутстреп."""
+    # бутстреп: интервал 95 % для разности медиан a - b
     rng = np.random.default_rng(seed)
     a, b = np.asarray(a, float), np.asarray(b, float)
     diffs = [np.median(rng.choice(a, len(a))) - np.median(rng.choice(b, len(b))) for _ in range(n)]
@@ -102,10 +101,7 @@ def _boot_ci(a, b, n=5000, seed=1):
 
 
 def test_baseline(runs, dataset):
-    """Гипотеза H0: показатель у Pandera и Dataframely распределён одинаково.
-
-    Критерий Манна - Уитни по повторам одного набора, отдельно для каждого этапа и показателя.
-    """
+    # H0: показатель у двух средств распределён одинаково (Манн - Уитни по повторам)
     r = ok_runs(runs)
     r = r[r["dataset"] == dataset]
     rows = []
@@ -131,10 +127,7 @@ def test_baseline(runs, dataset):
 
 
 def test_paired(runs):
-    """Гипотеза H0: на одном и том же наборе время проверки двух средств не различается.
-
-    Парный критерий Уилкоксона по медианам времени на каждом наборе (базовый прогон и ветки).
-    """
+    # H0: на одном наборе время средств не различается (Уилкоксон по медианам наборов)
     r = ok_runs(runs)
     r = r[r["kind"].isin(["base", "branch"])]
     rows = []
@@ -155,14 +148,14 @@ def test_paired(runs):
 
 
 def test_defect_slowdown(runs, dataset):
-    """Гипотеза H0: на ветках с дефектами средство работает так же быстро, как на базовом прогоне."""
+    # H0: на ветках с дефектами время такое же, как на базе
     r = ok_runs(runs)
     rows = []
     for stage in STAGES:
         for tool in TOOLS:
             s = r[(r["stage"] == stage) & (r["tool"] == tool)]
             base = s[s["dataset"] == dataset]["duration_ms"].to_numpy()
-            # в сравнение идут только ветки, где на этом этапе есть нарушения
+            # берём только ветки, где на этом этапе есть нарушения
             bad = s[(s["kind"] == "branch") & (s["status"] == "FAIL")]["duration_ms"].to_numpy()
             if len(base) < 3 or len(bad) < 3:
                 continue
@@ -180,7 +173,7 @@ def test_defect_slowdown(runs, dataset):
 
 
 def fit_volume(runs):
-    """Зависимость времени от объёма: время = a * строк^k, оценка k по медианам в логарифмах."""
+    # время = a * строк^k, k ищем по медианам в логарифмах
     r = ok_runs(runs)
     r = r[r["kind"].isin(["base", "volume"])]
     rows = []
@@ -196,7 +189,7 @@ def fit_volume(runs):
     return pd.DataFrame(rows)
 
 
-# ---------- графики ----------
+# графики
 
 def _style(ax, title, xlabel=None, ylabel=None):
     ax.set_title(title, fontsize=11, loc="left")
@@ -216,7 +209,6 @@ def _legend(fig):
 
 
 def plot_baseline(runs, dataset, path):
-    """Разброс времени проверки по повторам на базовом наборе."""
     r = ok_runs(runs)
     r = r[r["dataset"] == dataset]
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.6), sharey=False)
@@ -239,7 +231,6 @@ def plot_baseline(runs, dataset, path):
 
 
 def plot_volume(runs, path):
-    """Время проверки в зависимости от объёма данных, шкалы логарифмические."""
     r = ok_runs(runs)
     r = r[r["kind"].isin(["base", "volume"])]
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.8))
@@ -261,7 +252,6 @@ def plot_volume(runs, path):
 
 
 def plot_resources(runs, dataset, path):
-    """Пик памяти и время импорта библиотеки на базовом наборе."""
     r = ok_runs(runs)
     r = r[r["dataset"] == dataset]
     panels = [(m, t) for m, t in (("ram_peak_mb", "Пик памяти процесса, МБ"), ("import_ms", "Импорт библиотеки, мс"))
@@ -286,7 +276,6 @@ def plot_resources(runs, dataset, path):
 
 
 def plot_branches(runs, dataset, path):
-    """Отношение времени на ветках с дефектами к времени на базовом наборе."""
     r = ok_runs(runs)
     fig, ax = plt.subplots(figsize=(7, 3.6))
     width = 0.36
@@ -312,10 +301,9 @@ def plot_branches(runs, dataset, path):
     plt.close(fig)
 
 
-# ---------- блок с LLM ----------
+# блок с LLM
 
 def llm_table(attempts):
-    """Сводка по попыткам LLM: доля рабочих схем и доля правил, воспроизведённых точно."""
     a = pd.DataFrame(attempts)
     if a.empty:
         return a
@@ -330,7 +318,7 @@ def llm_table(attempts):
 
 
 def test_llm(attempts):
-    """Гипотеза H0: LLM одинаково хорошо пишет схемы для Pandera и для Dataframely."""
+    # H0: LLM одинаково пишет схемы для обоих средств (Фишер)
     a = pd.DataFrame(attempts)
     if a.empty or a["tool"].nunique() < 2:
         return {}
@@ -374,5 +362,5 @@ def plot_llm(attempts, path):
 
 
 def to_records(df):
-    """Таблица pandas -> список словарей, пригодный для JSON."""
+    # чтобы таблицу можно было положить в json
     return json.loads(df.to_json(orient="records", force_ascii=False))

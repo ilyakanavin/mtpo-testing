@@ -1,10 +1,7 @@
-"""Два контрольных примера с заранее известным ответом.
-
-demo      - авторский пример: 8 поездок, 3 станции, 6 внесённых дефектов (поездки 3-8).
-reference - сторонний пример из руководства Dataframely (таблица домов):
-            число нарушений по правилам опубликовано авторами библиотеки,
-            https://dataframely.readthedocs.io/stable/guides/quickstart.html
-"""
+# два примера с известным ответом:
+# demo - свой, 8 поездок, 3 станции, 6 дефектов (поездки 3-8)
+# reference - таблица домов из руководства Dataframely, ответ опубликован там же:
+# https://dataframely.readthedocs.io/stable/guides/quickstart.html
 from datetime import datetime
 
 import polars as pl

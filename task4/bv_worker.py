@@ -1,9 +1,6 @@
-"""Один запуск одного средства на одном этапе в отдельном процессе.
-
-Отдельный процесс нужен, чтобы честно измерить память и время: библиотека
-каждый раз загружается заново, как в настоящей задаче конвейера.
-Таблицы этапа читаются из файлов parquet. Результат печатается одной строкой JSON.
-"""
+# один запуск одного средства в отдельном процессе:
+# так библиотека каждый раз грузится заново и память не смешивается с другими запусками.
+# таблицы читаем из parquet, результат печатаем одной строкой json
 import argparse
 import importlib
 import json
@@ -19,7 +16,7 @@ _MARK = "@@RESULT@@"
 
 
 def _ram_mb(field="VmHWM"):
-    """Память процесса из /proc: VmHWM - пик, VmRSS - сейчас. Вне Linux возвращает None."""
+    # VmHWM - пик памяти процесса, берём из /proc (только Linux)
     try:
         with open("/proc/self/status", encoding="ascii") as f:
             for line in f:
@@ -61,7 +58,7 @@ def measure(stage, tool, folder):
         out["counts"] = {k: int(v) for k, v in counts.items() if v}
         out["unmapped"] = [n for n in native if not n.get("rule")]
         out["status"] = "FAIL" if out["counts"] else "PASS"
-    except Exception as exc:  # ошибка самого средства тоже результат: пишем её и идём дальше
+    except Exception as exc:  # если средство упало - записываем ошибку и идём дальше
         import traceback
         out["status"] = "ERROR"
         out["error_message"] = f"{exc!r}\n{traceback.format_exc()[-1500:]}"
@@ -69,7 +66,6 @@ def measure(stage, tool, folder):
 
 
 def run_worker(stage, tool, folder, timeout=1800):
-    """Запускает проверку в отдельном процессе и возвращает её результат."""
     here = os.path.dirname(os.path.abspath(__file__))
     proc = subprocess.run([sys.executable, os.path.join(here, "bv_worker.py"),
                            "--stage", stage, "--tool", tool, "--folder", os.path.abspath(folder)],

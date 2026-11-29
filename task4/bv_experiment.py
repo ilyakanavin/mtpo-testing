@@ -1,4 +1,4 @@
-"""Эксперимент: наборы данных, ветки с дефектами, повторные запуски средств, запись в JSON."""
+# сам эксперимент: наборы, ветки с дефектами, повторы, запись в json
 import json
 import os
 import shutil
@@ -55,7 +55,7 @@ class Experiment:
         return os.path.join(self.work_dir, stage, dataset)
 
     def check(self, dataset, kind, stage, frames, repeats, info=None, keep=False):
-        """Проверяет таблицы этапа обоими средствами repeats раз и сверяет результат с эталоном."""
+        # гоняем оба средства repeats раз и сверяем с эталоном
         todo = [(tool, rep) for rep in range(1, repeats + 1) for tool in TOOLS
                 if (dataset, stage, tool, rep) not in self._done]
         if not todo:
@@ -90,7 +90,7 @@ class Experiment:
                  f"нарушений по эталону {sum(expected.values())}; " + "; ".join(parts))
 
     def run_pipeline(self, dataset, kind, trips, stations, repeats, page_size=20000, keep_t=False):
-        """Прогоняет набор поездок через все три слоя и проверяет каждый этап."""
+        # набор проходит все три слоя, после каждого - проверка
         pages = bp.make_stg(trips, page_size)
         stg = bp.stg_frames(pages)
         self.check(dataset, kind, "E", stg, repeats, {"trips": trips.height})
@@ -101,7 +101,6 @@ class Experiment:
         return pages, dds
 
     def run_branches(self, pages, dds, repeats):
-        """Ветки с дефектами: 8 веток STG проверяются на этапе E, 21 ветка DDS - на этапах T и L."""
         for name, actions, count in STG_BRANCHES:
             frames = bp.stg_frames(bp.mutate_stg(pages, actions, count, seed=name))
             self.check(name, "branch", "E", frames, repeats, {"actions": actions, "count": count})
