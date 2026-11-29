@@ -22,4 +22,4 @@ pip install -r requirements-dev.txt
 pytest -m "not ml" -q
 ```
 
-Работа 4: открыть ноутбук из `task4` в Google Colab и выполнить все ячейки. Данные - открытые данные HSL о поездках городского велопроката, https://dev.hsl.fi/citybikes/ (CC BY 4.0). Ключи для обращения к LLM кладутся в файл `api_keys.py` по образцу `api_keys.example.py`.
+Работа 4: открыть ноутбук из `task4` в Google Colab и выполнить все ячейки. Выполненный ноутбук с сохранённым выводом: https://colab.research.google.com/drive/175sQVH3jPYATiwKaAhH7IzoJR4pwJE8g . Данные - открытые данные HSL о поездках городского велопроката, https://dev.hsl.fi/citybikes/ (CC BY 4.0). Ключи для обращения к LLM кладутся в файл `api_keys.py` по образцу `api_keys.example.py`.
