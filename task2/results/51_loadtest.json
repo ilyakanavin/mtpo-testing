@@ -1,0 +1,2235 @@
+{
+ "environment": {
+  "os": "macOS-26.6.2-arm64-arm-64bit",
+  "macos": "26.6.2",
+  "cpu": "Apple M4",
+  "cores": 10,
+  "ram_gb": 24.0,
+  "python": "3.12.16",
+  "lightgbm": "4.7.0",
+  "catboost": "1.2.10",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
+ },
+ "t1_seconds": 120.0,
+ "runs": [
+  {
+   "name": "D-S003-D021",
+   "profile": "dense",
+   "stations": 3,
+   "days": 21,
+   "seed": 9,
+   "observations": 1512,
+   "file_mb": 0.16,
+   "zero_share": 0.335,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.003,
+     "peak_mb": 70.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.005,
+     "peak_mb": 70.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.012,
+     "peak_mb": 71.3
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 6.519,
+     "peak_mb": 202.9
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 3.672,
+     "peak_mb": 259.9
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.004,
+     "peak_mb": 259.9
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.001,
+     "peak_mb": 259.9
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 6.273,
+    "catboost": 3.516
+   },
+   "compare_seconds": 10.195,
+   "total_seconds": 10.216,
+   "peak_mb": 259.9,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 1.2034,
+      "rmse": 1.6626,
+      "naive_mae": 1.6806,
+      "improvement_pct": 28.39
+     },
+     "returns": {
+      "mae": 1.0215,
+      "rmse": 1.5309,
+      "naive_mae": 1.9028,
+      "improvement_pct": 46.32
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 1.1325,
+      "rmse": 1.6083,
+      "naive_mae": 1.6806,
+      "improvement_pct": 32.61
+     },
+     "returns": {
+      "mae": 1.0274,
+      "rmse": 1.5516,
+      "naive_mae": 1.9028,
+      "improvement_pct": 46.0
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 72,
+    "rentals": {
+     "mean_abs": 0.3798,
+     "max_abs": 2.5008,
+     "relative": 0.186
+    },
+    "returns": {
+     "mean_abs": 0.406,
+     "max_abs": 4.1272,
+     "relative": 0.2098
+    },
+    "agree": true
+   },
+   "actions": [
+    "deliver",
+    "deliver",
+    "watch"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "D-S010-D030",
+   "profile": "dense",
+   "stations": 10,
+   "days": 30,
+   "seed": 42,
+   "observations": 7200,
+   "file_mb": 0.75,
+   "zero_share": 0.356,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.015,
+     "peak_mb": 72.8
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.021,
+     "peak_mb": 72.8
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.019,
+     "peak_mb": 76.0
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 7.337,
+     "peak_mb": 345.8
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 8.833,
+     "peak_mb": 474.5
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.006,
+     "peak_mb": 474.5
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.002,
+     "peak_mb": 474.5
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 7.113,
+    "catboost": 8.601
+   },
+   "compare_seconds": 16.176,
+   "total_seconds": 16.233,
+   "peak_mb": 474.5,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 1.1074,
+      "rmse": 1.6529,
+      "naive_mae": 1.3792,
+      "improvement_pct": 19.7
+     },
+     "returns": {
+      "mae": 1.1862,
+      "rmse": 1.7703,
+      "naive_mae": 1.45,
+      "improvement_pct": 18.19
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 1.1925,
+      "rmse": 1.7959,
+      "naive_mae": 1.3792,
+      "improvement_pct": 13.53
+     },
+     "returns": {
+      "mae": 1.2595,
+      "rmse": 1.8757,
+      "naive_mae": 1.45,
+      "improvement_pct": 13.14
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 240,
+    "rentals": {
+     "mean_abs": 0.3241,
+     "max_abs": 1.9681,
+     "relative": 0.1686
+    },
+    "returns": {
+     "mean_abs": 0.2768,
+     "max_abs": 2.6581,
+     "relative": 0.14
+    },
+    "agree": true
+   },
+   "actions": [
+    "watch",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "D-S020-D045",
+   "profile": "dense",
+   "stations": 20,
+   "days": 45,
+   "seed": 42,
+   "observations": 21600,
+   "file_mb": 2.24,
+   "zero_share": 0.346,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.032,
+     "peak_mb": 77.7
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.062,
+     "peak_mb": 77.7
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.057,
+     "peak_mb": 91.4
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 10.602,
+     "peak_mb": 786.3
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 21.589,
+     "peak_mb": 993.7
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.015,
+     "peak_mb": 993.7
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.003,
+     "peak_mb": 993.7
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 10.187,
+    "catboost": 21.172
+   },
+   "compare_seconds": 32.206,
+   "total_seconds": 32.36,
+   "peak_mb": 993.7,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 1.0332,
+      "rmse": 1.4873,
+      "naive_mae": 1.2437,
+      "improvement_pct": 16.93
+     },
+     "returns": {
+      "mae": 1.0647,
+      "rmse": 1.5626,
+      "naive_mae": 1.3208,
+      "improvement_pct": 19.39
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 1.041,
+      "rmse": 1.4978,
+      "naive_mae": 1.2437,
+      "improvement_pct": 16.3
+     },
+     "returns": {
+      "mae": 1.0925,
+      "rmse": 1.5939,
+      "naive_mae": 1.3208,
+      "improvement_pct": 17.29
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 480,
+    "rentals": {
+     "mean_abs": 0.1629,
+     "max_abs": 1.925,
+     "relative": 0.0811
+    },
+    "returns": {
+     "mean_abs": 0.1587,
+     "max_abs": 1.7038,
+     "relative": 0.0784
+    },
+    "agree": true
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "D-S040-D060",
+   "profile": "dense",
+   "stations": 40,
+   "days": 60,
+   "seed": 42,
+   "observations": 57600,
+   "file_mb": 5.98,
+   "zero_share": 0.365,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.098,
+     "peak_mb": 89.4
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.216,
+     "peak_mb": 89.4
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.205,
+     "peak_mb": 123.1
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 24.104,
+     "peak_mb": 1732.0
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 54.875,
+     "peak_mb": 1968.3
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.034,
+     "peak_mb": 1968.3
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.007,
+     "peak_mb": 1968.3
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 23.119,
+    "catboost": 53.991
+   },
+   "compare_seconds": 79.013,
+   "total_seconds": 79.539,
+   "peak_mb": 1968.3,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.9735,
+      "rmse": 1.4016,
+      "naive_mae": 1.2396,
+      "improvement_pct": 21.46
+     },
+     "returns": {
+      "mae": 0.9816,
+      "rmse": 1.4625,
+      "naive_mae": 1.1875,
+      "improvement_pct": 17.34
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.9803,
+      "rmse": 1.4274,
+      "naive_mae": 1.2396,
+      "improvement_pct": 20.92
+     },
+     "returns": {
+      "mae": 0.9838,
+      "rmse": 1.4686,
+      "naive_mae": 1.1875,
+      "improvement_pct": 17.15
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 960,
+    "rentals": {
+     "mean_abs": 0.1262,
+     "max_abs": 1.2004,
+     "relative": 0.0641
+    },
+    "returns": {
+     "mean_abs": 0.1241,
+     "max_abs": 1.4723,
+     "relative": 0.0644
+    },
+    "agree": true
+   },
+   "actions": [
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "watch",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "D-S060-D090",
+   "profile": "dense",
+   "stations": 60,
+   "days": 90,
+   "seed": 42,
+   "observations": 129600,
+   "file_mb": 13.43,
+   "zero_share": 0.379,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.196,
+     "peak_mb": 113.5
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.395,
+     "peak_mb": 113.5
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.368,
+     "peak_mb": 189.7
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 44.655,
+     "peak_mb": 3243.6
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 128.276,
+     "peak_mb": 3563.1
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.08,
+     "peak_mb": 3563.1
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.01,
+     "peak_mb": 3563.1
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 42.824,
+    "catboost": 126.594
+   },
+   "compare_seconds": 173.011,
+   "total_seconds": 173.98,
+   "peak_mb": 3563.1,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.9207,
+      "rmse": 1.3995,
+      "naive_mae": 1.5743,
+      "improvement_pct": 41.52
+     },
+     "returns": {
+      "mae": 0.9467,
+      "rmse": 1.4194,
+      "naive_mae": 1.584,
+      "improvement_pct": 40.23
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.9115,
+      "rmse": 1.3875,
+      "naive_mae": 1.5743,
+      "improvement_pct": 42.1
+     },
+     "returns": {
+      "mae": 0.937,
+      "rmse": 1.4108,
+      "naive_mae": 1.584,
+      "improvement_pct": 40.85
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 1440,
+    "rentals": {
+     "mean_abs": 0.1242,
+     "max_abs": 1.0903,
+     "relative": 0.0843
+    },
+    "returns": {
+     "mean_abs": 0.1215,
+     "max_abs": 1.0363,
+     "relative": 0.0809
+    },
+    "agree": true
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "S-S003-D021",
+   "profile": "sparse",
+   "stations": 3,
+   "days": 21,
+   "seed": 9,
+   "observations": 1512,
+   "file_mb": 0.16,
+   "zero_share": 0.905,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.002,
+     "peak_mb": 71.0
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.004,
+     "peak_mb": 71.0
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.009,
+     "peak_mb": 71.3
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 6.116,
+     "peak_mb": 198.0
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 3.097,
+     "peak_mb": 251.8
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.003,
+     "peak_mb": 251.8
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.001,
+     "peak_mb": 251.8
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 5.965,
+    "catboost": 2.934
+   },
+   "compare_seconds": 9.216,
+   "total_seconds": 9.232,
+   "peak_mb": 251.8,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.0811,
+      "rmse": 0.2071,
+      "naive_mae": 0.0694,
+      "improvement_pct": -16.82
+     },
+     "returns": {
+      "mae": 0.143,
+      "rmse": 0.3116,
+      "naive_mae": 0.1806,
+      "improvement_pct": 20.8
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.0781,
+      "rmse": 0.1632,
+      "naive_mae": 0.0694,
+      "improvement_pct": -12.42
+     },
+     "returns": {
+      "mae": 0.1647,
+      "rmse": 0.3276,
+      "naive_mae": 0.1806,
+      "improvement_pct": 8.78
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 72,
+    "rentals": {
+     "mean_abs": 0.0411,
+     "max_abs": 0.516,
+     "relative": 0.6488
+    },
+    "returns": {
+     "mean_abs": 0.0496,
+     "max_abs": 0.3601,
+     "relative": 0.6253
+    },
+    "agree": false
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "S-S010-D030",
+   "profile": "sparse",
+   "stations": 10,
+   "days": 30,
+   "seed": 42,
+   "observations": 7200,
+   "file_mb": 0.75,
+   "zero_share": 0.91,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.017,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.021,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.02,
+     "peak_mb": 76.0
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 7.073,
+     "peak_mb": 334.1
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 11.224,
+     "peak_mb": 463.9
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.011,
+     "peak_mb": 463.9
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.004,
+     "peak_mb": 463.9
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 6.833,
+    "catboost": 10.858
+   },
+   "compare_seconds": 18.308,
+   "total_seconds": 18.37,
+   "peak_mb": 463.9,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.1625,
+      "rmse": 0.3333,
+      "naive_mae": 0.1708,
+      "improvement_pct": 4.89
+     },
+     "returns": {
+      "mae": 0.138,
+      "rmse": 0.2796,
+      "naive_mae": 0.125,
+      "improvement_pct": -10.42
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.1503,
+      "rmse": 0.3328,
+      "naive_mae": 0.1708,
+      "improvement_pct": 12.01
+     },
+     "returns": {
+      "mae": 0.1252,
+      "rmse": 0.2756,
+      "naive_mae": 0.125,
+      "improvement_pct": -0.13
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 240,
+    "rentals": {
+     "mean_abs": 0.0267,
+     "max_abs": 0.207,
+     "relative": 0.2873
+    },
+    "returns": {
+     "mean_abs": 0.0259,
+     "max_abs": 0.1537,
+     "relative": 0.3606
+    },
+    "agree": false
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "S-S020-D045",
+   "profile": "sparse",
+   "stations": 20,
+   "days": 45,
+   "seed": 42,
+   "observations": 21600,
+   "file_mb": 2.24,
+   "zero_share": 0.932,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.042,
+     "peak_mb": 78.5
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.081,
+     "peak_mb": 78.5
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.08,
+     "peak_mb": 92.1
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 10.38,
+     "peak_mb": 764.9
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 28.451,
+     "peak_mb": 1063.1
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.017,
+     "peak_mb": 1063.1
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.004,
+     "peak_mb": 1063.1
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 9.895,
+    "catboost": 27.943
+   },
+   "compare_seconds": 38.848,
+   "total_seconds": 39.055,
+   "peak_mb": 1063.1,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.1211,
+      "rmse": 0.2565,
+      "naive_mae": 0.1083,
+      "improvement_pct": -11.8
+     },
+     "returns": {
+      "mae": 0.1268,
+      "rmse": 0.2632,
+      "naive_mae": 0.1167,
+      "improvement_pct": -8.67
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.1214,
+      "rmse": 0.2575,
+      "naive_mae": 0.1083,
+      "improvement_pct": -12.06
+     },
+     "returns": {
+      "mae": 0.1293,
+      "rmse": 0.2644,
+      "naive_mae": 0.1167,
+      "improvement_pct": -10.82
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 480,
+    "rentals": {
+     "mean_abs": 0.0126,
+     "max_abs": 0.1498,
+     "relative": 0.1774
+    },
+    "returns": {
+     "mean_abs": 0.0094,
+     "max_abs": 0.1464,
+     "relative": 0.1327
+    },
+    "agree": true
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "S-S040-D060",
+   "profile": "sparse",
+   "stations": 40,
+   "days": 60,
+   "seed": 42,
+   "observations": 57600,
+   "file_mb": 5.97,
+   "zero_share": 0.924,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.076,
+     "peak_mb": 89.3
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.164,
+     "peak_mb": 89.3
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.15,
+     "peak_mb": 122.9
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 19.023,
+     "peak_mb": 1694.5
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 72.641,
+     "peak_mb": 1737.9
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.04,
+     "peak_mb": 1737.9
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.007,
+     "peak_mb": 1737.9
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 18.085,
+    "catboost": 71.697
+   },
+   "compare_seconds": 91.704,
+   "total_seconds": 92.101,
+   "peak_mb": 1737.9,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.1417,
+      "rmse": 0.2859,
+      "naive_mae": 0.1375,
+      "improvement_pct": -3.06
+     },
+     "returns": {
+      "mae": 0.1321,
+      "rmse": 0.2656,
+      "naive_mae": 0.1333,
+      "improvement_pct": 0.9
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.1401,
+      "rmse": 0.285,
+      "naive_mae": 0.1375,
+      "improvement_pct": -1.88
+     },
+     "returns": {
+      "mae": 0.1306,
+      "rmse": 0.266,
+      "naive_mae": 0.1333,
+      "improvement_pct": 2.04
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 960,
+    "rentals": {
+     "mean_abs": 0.0096,
+     "max_abs": 0.091,
+     "relative": 0.1182
+    },
+    "returns": {
+     "mean_abs": 0.0089,
+     "max_abs": 0.1562,
+     "relative": 0.1091
+    },
+    "agree": true
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "S-S060-D090",
+   "profile": "sparse",
+   "stations": 60,
+   "days": 90,
+   "seed": 42,
+   "observations": 129600,
+   "file_mb": 13.43,
+   "zero_share": 0.932,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.163,
+     "peak_mb": 113.5
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.357,
+     "peak_mb": 113.5
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.341,
+     "peak_mb": 189.6
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 41.794,
+     "peak_mb": 3426.0
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 168.629,
+     "peak_mb": 3426.0
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.09,
+     "peak_mb": 3426.0
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.011,
+     "peak_mb": 3426.0
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 39.976,
+    "catboost": 166.759
+   },
+   "compare_seconds": 210.513,
+   "total_seconds": 211.385,
+   "peak_mb": 3426.0,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.0937,
+      "rmse": 0.2401,
+      "naive_mae": 0.0882,
+      "improvement_pct": -6.23
+     },
+     "returns": {
+      "mae": 0.0998,
+      "rmse": 0.2498,
+      "naive_mae": 0.0882,
+      "improvement_pct": -13.16
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.0936,
+      "rmse": 0.2405,
+      "naive_mae": 0.0882,
+      "improvement_pct": -6.07
+     },
+     "returns": {
+      "mae": 0.0998,
+      "rmse": 0.2501,
+      "naive_mae": 0.0882,
+      "improvement_pct": -13.12
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 1440,
+    "rentals": {
+     "mean_abs": 0.0076,
+     "max_abs": 0.2289,
+     "relative": 0.1399
+    },
+    "returns": {
+     "mean_abs": 0.0109,
+     "max_abs": 0.2735,
+     "relative": 0.1896
+    },
+    "agree": true
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 1
+  },
+  {
+   "name": "D-S003-D021",
+   "profile": "dense",
+   "stations": 3,
+   "days": 21,
+   "seed": 9,
+   "observations": 1512,
+   "file_mb": 0.16,
+   "zero_share": 0.335,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.003,
+     "peak_mb": 70.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.005,
+     "peak_mb": 70.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.011,
+     "peak_mb": 71.2
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 5.722,
+     "peak_mb": 202.7
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 4.561,
+     "peak_mb": 258.8
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.007,
+     "peak_mb": 258.8
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.002,
+     "peak_mb": 258.8
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 5.545,
+    "catboost": 4.341
+   },
+   "compare_seconds": 10.29,
+   "total_seconds": 10.311,
+   "peak_mb": 258.8,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 1.2034,
+      "rmse": 1.6626,
+      "naive_mae": 1.6806,
+      "improvement_pct": 28.39
+     },
+     "returns": {
+      "mae": 1.0215,
+      "rmse": 1.5309,
+      "naive_mae": 1.9028,
+      "improvement_pct": 46.32
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 1.1325,
+      "rmse": 1.6083,
+      "naive_mae": 1.6806,
+      "improvement_pct": 32.61
+     },
+     "returns": {
+      "mae": 1.0274,
+      "rmse": 1.5516,
+      "naive_mae": 1.9028,
+      "improvement_pct": 46.0
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 72,
+    "rentals": {
+     "mean_abs": 0.3798,
+     "max_abs": 2.5008,
+     "relative": 0.186
+    },
+    "returns": {
+     "mean_abs": 0.406,
+     "max_abs": 4.1272,
+     "relative": 0.2098
+    },
+    "agree": true
+   },
+   "actions": [
+    "deliver",
+    "deliver",
+    "watch"
+   ],
+   "repeat": 2
+  },
+  {
+   "name": "D-S003-D021",
+   "profile": "dense",
+   "stations": 3,
+   "days": 21,
+   "seed": 9,
+   "observations": 1512,
+   "file_mb": 0.16,
+   "zero_share": 0.335,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.003,
+     "peak_mb": 71.3
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.006,
+     "peak_mb": 71.3
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.011,
+     "peak_mb": 71.6
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 7.32,
+     "peak_mb": 202.2
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 3.638,
+     "peak_mb": 256.8
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.003,
+     "peak_mb": 256.8
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.001,
+     "peak_mb": 256.8
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 7.107,
+    "catboost": 3.447
+   },
+   "compare_seconds": 10.961,
+   "total_seconds": 10.982,
+   "peak_mb": 256.8,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 1.2034,
+      "rmse": 1.6626,
+      "naive_mae": 1.6806,
+      "improvement_pct": 28.39
+     },
+     "returns": {
+      "mae": 1.0215,
+      "rmse": 1.5309,
+      "naive_mae": 1.9028,
+      "improvement_pct": 46.32
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 1.1325,
+      "rmse": 1.6083,
+      "naive_mae": 1.6806,
+      "improvement_pct": 32.61
+     },
+     "returns": {
+      "mae": 1.0274,
+      "rmse": 1.5516,
+      "naive_mae": 1.9028,
+      "improvement_pct": 46.0
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 72,
+    "rentals": {
+     "mean_abs": 0.3798,
+     "max_abs": 2.5008,
+     "relative": 0.186
+    },
+    "returns": {
+     "mean_abs": 0.406,
+     "max_abs": 4.1272,
+     "relative": 0.2098
+    },
+    "agree": true
+   },
+   "actions": [
+    "deliver",
+    "deliver",
+    "watch"
+   ],
+   "repeat": 3
+  },
+  {
+   "name": "D-S010-D030",
+   "profile": "dense",
+   "stations": 10,
+   "days": 30,
+   "seed": 42,
+   "observations": 7200,
+   "file_mb": 0.75,
+   "zero_share": 0.356,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.017,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.021,
+     "peak_mb": 73.0
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.02,
+     "peak_mb": 76.1
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 7.532,
+     "peak_mb": 342.7
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 10.17,
+     "peak_mb": 468.8
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.008,
+     "peak_mb": 468.8
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.003,
+     "peak_mb": 468.8
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 7.282,
+    "catboost": 9.887
+   },
+   "compare_seconds": 17.71,
+   "total_seconds": 17.771,
+   "peak_mb": 468.8,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 1.1074,
+      "rmse": 1.6529,
+      "naive_mae": 1.3792,
+      "improvement_pct": 19.7
+     },
+     "returns": {
+      "mae": 1.1862,
+      "rmse": 1.7703,
+      "naive_mae": 1.45,
+      "improvement_pct": 18.19
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 1.1925,
+      "rmse": 1.7959,
+      "naive_mae": 1.3792,
+      "improvement_pct": 13.53
+     },
+     "returns": {
+      "mae": 1.2595,
+      "rmse": 1.8757,
+      "naive_mae": 1.45,
+      "improvement_pct": 13.14
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 240,
+    "rentals": {
+     "mean_abs": 0.3241,
+     "max_abs": 1.9681,
+     "relative": 0.1686
+    },
+    "returns": {
+     "mean_abs": 0.2768,
+     "max_abs": 2.6581,
+     "relative": 0.14
+    },
+    "agree": true
+   },
+   "actions": [
+    "watch",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 2
+  },
+  {
+   "name": "D-S010-D030",
+   "profile": "dense",
+   "stations": 10,
+   "days": 30,
+   "seed": 42,
+   "observations": 7200,
+   "file_mb": 0.75,
+   "zero_share": 0.356,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.018,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.022,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.021,
+     "peak_mb": 76.0
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 8.682,
+     "peak_mb": 350.2
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 10.502,
+     "peak_mb": 477.5
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.009,
+     "peak_mb": 477.5
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.003,
+     "peak_mb": 477.5
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 8.384,
+    "catboost": 10.214
+   },
+   "compare_seconds": 19.193,
+   "total_seconds": 19.257,
+   "peak_mb": 477.5,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 1.1074,
+      "rmse": 1.6529,
+      "naive_mae": 1.3792,
+      "improvement_pct": 19.7
+     },
+     "returns": {
+      "mae": 1.1862,
+      "rmse": 1.7703,
+      "naive_mae": 1.45,
+      "improvement_pct": 18.19
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 1.1925,
+      "rmse": 1.7959,
+      "naive_mae": 1.3792,
+      "improvement_pct": 13.53
+     },
+     "returns": {
+      "mae": 1.2595,
+      "rmse": 1.8757,
+      "naive_mae": 1.45,
+      "improvement_pct": 13.14
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 240,
+    "rentals": {
+     "mean_abs": 0.3241,
+     "max_abs": 1.9681,
+     "relative": 0.1686
+    },
+    "returns": {
+     "mean_abs": 0.2768,
+     "max_abs": 2.6581,
+     "relative": 0.14
+    },
+    "agree": true
+   },
+   "actions": [
+    "watch",
+    "ok",
+    "ok",
+    "watch",
+    "ok",
+    "watch",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 3
+  },
+  {
+   "name": "S-S003-D021",
+   "profile": "sparse",
+   "stations": 3,
+   "days": 21,
+   "seed": 9,
+   "observations": 1512,
+   "file_mb": 0.16,
+   "zero_share": 0.905,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.003,
+     "peak_mb": 70.8
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.005,
+     "peak_mb": 70.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.011,
+     "peak_mb": 71.1
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 5.601,
+     "peak_mb": 198.2
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 3.808,
+     "peak_mb": 251.6
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.003,
+     "peak_mb": 251.6
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.001,
+     "peak_mb": 251.6
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 5.439,
+    "catboost": 3.616
+   },
+   "compare_seconds": 9.412,
+   "total_seconds": 9.432,
+   "peak_mb": 251.6,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.0811,
+      "rmse": 0.2071,
+      "naive_mae": 0.0694,
+      "improvement_pct": -16.82
+     },
+     "returns": {
+      "mae": 0.143,
+      "rmse": 0.3116,
+      "naive_mae": 0.1806,
+      "improvement_pct": 20.8
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.0781,
+      "rmse": 0.1632,
+      "naive_mae": 0.0694,
+      "improvement_pct": -12.42
+     },
+     "returns": {
+      "mae": 0.1647,
+      "rmse": 0.3276,
+      "naive_mae": 0.1806,
+      "improvement_pct": 8.78
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 72,
+    "rentals": {
+     "mean_abs": 0.0411,
+     "max_abs": 0.516,
+     "relative": 0.6488
+    },
+    "returns": {
+     "mean_abs": 0.0496,
+     "max_abs": 0.3601,
+     "relative": 0.6253
+    },
+    "agree": false
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 2
+  },
+  {
+   "name": "S-S003-D021",
+   "profile": "sparse",
+   "stations": 3,
+   "days": 21,
+   "seed": 9,
+   "observations": 1512,
+   "file_mb": 0.16,
+   "zero_share": 0.905,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.003,
+     "peak_mb": 70.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.005,
+     "peak_mb": 70.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.01,
+     "peak_mb": 71.2
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 5.892,
+     "peak_mb": 198.1
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 4.41,
+     "peak_mb": 252.1
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.004,
+     "peak_mb": 252.1
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.001,
+     "peak_mb": 252.1
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 5.704,
+    "catboost": 4.199
+   },
+   "compare_seconds": 10.306,
+   "total_seconds": 10.325,
+   "peak_mb": 252.1,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.0811,
+      "rmse": 0.2071,
+      "naive_mae": 0.0694,
+      "improvement_pct": -16.82
+     },
+     "returns": {
+      "mae": 0.143,
+      "rmse": 0.3116,
+      "naive_mae": 0.1806,
+      "improvement_pct": 20.8
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.0781,
+      "rmse": 0.1632,
+      "naive_mae": 0.0694,
+      "improvement_pct": -12.42
+     },
+     "returns": {
+      "mae": 0.1647,
+      "rmse": 0.3276,
+      "naive_mae": 0.1806,
+      "improvement_pct": 8.78
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 72,
+    "rentals": {
+     "mean_abs": 0.0411,
+     "max_abs": 0.516,
+     "relative": 0.6488
+    },
+    "returns": {
+     "mean_abs": 0.0496,
+     "max_abs": 0.3601,
+     "relative": 0.6253
+    },
+    "agree": false
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 3
+  },
+  {
+   "name": "S-S010-D030",
+   "profile": "sparse",
+   "stations": 10,
+   "days": 30,
+   "seed": 42,
+   "observations": 7200,
+   "file_mb": 0.75,
+   "zero_share": 0.91,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.019,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.022,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.021,
+     "peak_mb": 76.0
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 6.777,
+     "peak_mb": 335.5
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 11.012,
+     "peak_mb": 457.3
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.009,
+     "peak_mb": 457.3
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.003,
+     "peak_mb": 457.3
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 6.515,
+    "catboost": 10.735
+   },
+   "compare_seconds": 17.798,
+   "total_seconds": 17.863,
+   "peak_mb": 457.3,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.1625,
+      "rmse": 0.3333,
+      "naive_mae": 0.1708,
+      "improvement_pct": 4.89
+     },
+     "returns": {
+      "mae": 0.138,
+      "rmse": 0.2796,
+      "naive_mae": 0.125,
+      "improvement_pct": -10.42
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.1503,
+      "rmse": 0.3328,
+      "naive_mae": 0.1708,
+      "improvement_pct": 12.01
+     },
+     "returns": {
+      "mae": 0.1252,
+      "rmse": 0.2756,
+      "naive_mae": 0.125,
+      "improvement_pct": -0.13
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 240,
+    "rentals": {
+     "mean_abs": 0.0267,
+     "max_abs": 0.207,
+     "relative": 0.2873
+    },
+    "returns": {
+     "mean_abs": 0.0259,
+     "max_abs": 0.1537,
+     "relative": 0.3606
+    },
+    "agree": false
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 2
+  },
+  {
+   "name": "S-S010-D030",
+   "profile": "sparse",
+   "stations": 10,
+   "days": 30,
+   "seed": 42,
+   "observations": 7200,
+   "file_mb": 0.75,
+   "zero_share": 0.91,
+   "stages": [
+    {
+     "stage": "генерация набора",
+     "seconds": 0.02,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "запись набора в файл",
+     "seconds": 0.023,
+     "peak_mb": 72.9
+    },
+    {
+     "stage": "загрузка и проверка",
+     "seconds": 0.023,
+     "peak_mb": 76.0
+    },
+    {
+     "stage": "прогноз lightgbm",
+     "seconds": 6.878,
+     "peak_mb": 335.5
+    },
+    {
+     "stage": "прогноз catboost",
+     "seconds": 11.472,
+     "peak_mb": 465.1
+    },
+    {
+     "stage": "сравнение и рекомендации",
+     "seconds": 0.008,
+     "peak_mb": 465.1
+    },
+    {
+     "stage": "запись результата",
+     "seconds": 0.003,
+     "peak_mb": 465.1
+    }
+   ],
+   "train_seconds": {
+    "lightgbm": 6.619,
+    "catboost": 11.189
+   },
+   "compare_seconds": 18.358,
+   "total_seconds": 18.427,
+   "peak_mb": 465.1,
+   "metrics": {
+    "lightgbm": {
+     "rentals": {
+      "mae": 0.1625,
+      "rmse": 0.3333,
+      "naive_mae": 0.1708,
+      "improvement_pct": 4.89
+     },
+     "returns": {
+      "mae": 0.138,
+      "rmse": 0.2796,
+      "naive_mae": 0.125,
+      "improvement_pct": -10.42
+     }
+    },
+    "catboost": {
+     "rentals": {
+      "mae": 0.1503,
+      "rmse": 0.3328,
+      "naive_mae": 0.1708,
+      "improvement_pct": 12.01
+     },
+     "returns": {
+      "mae": 0.1252,
+      "rmse": 0.2756,
+      "naive_mae": 0.125,
+      "improvement_pct": -0.13
+     }
+    }
+   },
+   "comparison": {
+    "algorithms": [
+     "lightgbm",
+     "catboost"
+    ],
+    "points": 240,
+    "rentals": {
+     "mean_abs": 0.0267,
+     "max_abs": 0.207,
+     "relative": 0.2873
+    },
+    "returns": {
+     "mean_abs": 0.0259,
+     "max_abs": 0.1537,
+     "relative": 0.3606
+    },
+    "agree": false
+   },
+   "actions": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "repeat": 3
+  }
+ ],
+ "max_rung": [
+  60,
+  90
+ ],
+ "kept": [
+  "D-S003-D021",
+  "D-S060-D090",
+  "S-S003-D021",
+  "S-S060-D090"
+ ]
+}

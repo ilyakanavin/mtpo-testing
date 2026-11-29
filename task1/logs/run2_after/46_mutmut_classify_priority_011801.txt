@@ -1,0 +1,161 @@
+##### bikecast.recommend.x_classify_priority__mutmut_1 | killed
+# bikecast.recommend.x_classify_priority__mutmut_1: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,6 +1,6 @@
+ def classify_priority(has_event: bool, hours_to_event: int | None, amount: int, capacity: int) -> str | None:
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+-    soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
++    soon = None
+     large = amount >= LARGE_SHARE * capacity
+     if has_event and (soon or large):
+         return "urgent"
+##### bikecast.recommend.x_classify_priority__mutmut_2 | killed
+# bikecast.recommend.x_classify_priority__mutmut_2: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,6 +1,6 @@
+ def classify_priority(has_event: bool, hours_to_event: int | None, amount: int, capacity: int) -> str | None:
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+-    soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
++    soon = hours_to_event is not None or hours_to_event <= URGENT_HOURS
+     large = amount >= LARGE_SHARE * capacity
+     if has_event and (soon or large):
+         return "urgent"
+##### bikecast.recommend.x_classify_priority__mutmut_3 | killed
+# bikecast.recommend.x_classify_priority__mutmut_3: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,6 +1,6 @@
+ def classify_priority(has_event: bool, hours_to_event: int | None, amount: int, capacity: int) -> str | None:
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+-    soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
++    soon = hours_to_event is None and hours_to_event <= URGENT_HOURS
+     large = amount >= LARGE_SHARE * capacity
+     if has_event and (soon or large):
+         return "urgent"
+##### bikecast.recommend.x_classify_priority__mutmut_4 | killed
+# bikecast.recommend.x_classify_priority__mutmut_4: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,6 +1,6 @@
+ def classify_priority(has_event: bool, hours_to_event: int | None, amount: int, capacity: int) -> str | None:
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+-    soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
++    soon = hours_to_event is not None and hours_to_event < URGENT_HOURS
+     large = amount >= LARGE_SHARE * capacity
+     if has_event and (soon or large):
+         return "urgent"
+##### bikecast.recommend.x_classify_priority__mutmut_5 | killed
+# bikecast.recommend.x_classify_priority__mutmut_5: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,7 +1,7 @@
+ def classify_priority(has_event: bool, hours_to_event: int | None, amount: int, capacity: int) -> str | None:
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+     soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
+-    large = amount >= LARGE_SHARE * capacity
++    large = None
+     if has_event and (soon or large):
+         return "urgent"
+     if has_event:
+##### bikecast.recommend.x_classify_priority__mutmut_6 | killed
+# bikecast.recommend.x_classify_priority__mutmut_6: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,7 +1,7 @@
+ def classify_priority(has_event: bool, hours_to_event: int | None, amount: int, capacity: int) -> str | None:
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+     soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
+-    large = amount >= LARGE_SHARE * capacity
++    large = amount > LARGE_SHARE * capacity
+     if has_event and (soon or large):
+         return "urgent"
+     if has_event:
+##### bikecast.recommend.x_classify_priority__mutmut_7 | killed
+# bikecast.recommend.x_classify_priority__mutmut_7: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,7 +1,7 @@
+ def classify_priority(has_event: bool, hours_to_event: int | None, amount: int, capacity: int) -> str | None:
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+     soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
+-    large = amount >= LARGE_SHARE * capacity
++    large = amount >= LARGE_SHARE / capacity
+     if has_event and (soon or large):
+         return "urgent"
+     if has_event:
+##### bikecast.recommend.x_classify_priority__mutmut_8 | killed
+# bikecast.recommend.x_classify_priority__mutmut_8: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -2,7 +2,7 @@
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+     soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
+     large = amount >= LARGE_SHARE * capacity
+-    if has_event and (soon or large):
++    if has_event or (soon or large):
+         return "urgent"
+     if has_event:
+         return "planned"
+##### bikecast.recommend.x_classify_priority__mutmut_9 | killed
+# bikecast.recommend.x_classify_priority__mutmut_9: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -2,7 +2,7 @@
+     """Срочность: событие срочное, если оно близко по времени или велико по объёму."""
+     soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
+     large = amount >= LARGE_SHARE * capacity
+-    if has_event and (soon or large):
++    if has_event and (soon and large):
+         return "urgent"
+     if has_event:
+         return "planned"
+##### bikecast.recommend.x_classify_priority__mutmut_10 | killed
+# bikecast.recommend.x_classify_priority__mutmut_10: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -3,7 +3,7 @@
+     soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
+     large = amount >= LARGE_SHARE * capacity
+     if has_event and (soon or large):
+-        return "urgent"
++        return "XXurgentXX"
+     if has_event:
+         return "planned"
+     return None
+##### bikecast.recommend.x_classify_priority__mutmut_11 | killed
+# bikecast.recommend.x_classify_priority__mutmut_11: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -3,7 +3,7 @@
+     soon = hours_to_event is not None and hours_to_event <= URGENT_HOURS
+     large = amount >= LARGE_SHARE * capacity
+     if has_event and (soon or large):
+-        return "urgent"
++        return "URGENT"
+     if has_event:
+         return "planned"
+     return None
+##### bikecast.recommend.x_classify_priority__mutmut_12 | killed
+# bikecast.recommend.x_classify_priority__mutmut_12: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -5,5 +5,5 @@
+     if has_event and (soon or large):
+         return "urgent"
+     if has_event:
+-        return "planned"
++        return "XXplannedXX"
+     return None
+##### bikecast.recommend.x_classify_priority__mutmut_13 | killed
+# bikecast.recommend.x_classify_priority__mutmut_13: killed
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -5,5 +5,5 @@
+     if has_event and (soon or large):
+         return "urgent"
+     if has_event:
+-        return "planned"
++        return "PLANNED"
+     return None

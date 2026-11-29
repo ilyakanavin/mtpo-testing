@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/kanavin-ilia/Desktop/Учёба/ВКР/МТПО/Задание 1/bikecast/.venv/bin/python
+rootdir: /Users/kanavin-ilia/Desktop/Учёба/ВКР/МТПО/Задание 1/bikecast
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.14.8
+collecting ... collected 326 items / 319 deselected / 7 selected
+
+tests/test_algorithms_real.py::test_both_algorithms_return_full_forecast PASSED [ 14%]
+tests/test_algorithms_real.py::test_algorithm_beats_naive_forecast[lightgbm] PASSED [ 28%]
+tests/test_algorithms_real.py::test_algorithm_beats_naive_forecast[catboost] PASSED [ 42%]
+tests/test_algorithms_real.py::test_algorithms_agree_with_each_other PASSED [ 57%]
+tests/test_algorithms_real.py::test_recommendations_do_not_depend_on_algorithm_much PASSED [ 71%]
+tests/test_algorithms_real.py::test_forecast_is_reproducible PASSED      [ 85%]
+tests/test_algorithms_real.py::test_batch_mode_end_to_end PASSED         [100%]
+
+=============================== warnings summary ===============================
+tests/test_algorithms_real.py: 24 warnings
+  /Users/kanavin-ilia/Desktop/Учёба/ВКР/МТПО/Задание 1/bikecast/bikecast/features.py:78: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+    out["dow"] = tts.dt.dayofweek
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== slowest durations ===============================
+11.09s call     tests/test_algorithms_real.py::test_forecast_is_reproducible
+9.13s setup    tests/test_algorithms_real.py::test_both_algorithms_return_full_forecast
+8.31s call     tests/test_algorithms_real.py::test_batch_mode_end_to_end
+0.01s setup    tests/test_algorithms_real.py::test_batch_mode_end_to_end
+
+(17 durations < 0.005s hidden.  Use -vv to show these durations.)
+=============== 7 passed, 319 deselected, 24 warnings in 28.84s ================

@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest
+pyhamcrest
+coverage
+mutmut
+pytest-bdd

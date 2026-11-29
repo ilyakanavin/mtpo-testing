@@ -1,0 +1,25 @@
+[project]
+name = "bikecast"
+version = "1.0.0"
+description = "Консольное приложение: прогноз спроса на станциях велопроката двумя алгоритмами бустинга"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scikit-learn", "lightgbm", "catboost"]
+
+[project.optional-dependencies]
+test = ["pytest", "pyhamcrest", "coverage", "mutmut"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ml: тесты с настоящими LightGBM и CatBoost (обучение моделей, секунды)"]
+
+[tool.coverage.run]
+branch = true
+source = ["bikecast"]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.mutmut]
+source_paths = ["bikecast/"]
+also_copy = ["tools/", "examples/", "pyproject.toml"]
+pytest_add_cli_args_test_selection = ["tests/", "-m", "not ml"]

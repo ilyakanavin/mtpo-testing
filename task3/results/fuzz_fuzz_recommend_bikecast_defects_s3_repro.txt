@@ -1,0 +1,29 @@
+INPUT: capacity=53, bikes=10, rentals=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], returns=[]
+
+ === Uncaught Python exception: ===
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/work/bikecast/fuzz/fuzz_recommend.py", line 36, in TestOneInput
+    advice = recommend.advise_station("S1", capacity, bikes, rentals, returns)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/bikecast/bikecast_defects/recommend.py", line 62, in advise_station
+    stock = stock_trajectory(bikes_available, rentals, returns)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/bikecast/bikecast_defects/recommend.py", line 44, in stock_trajectory
+    level += float(returns[hour]) - float(rentals[hour])
+                   ~~~~~~~^^^^^^
+IndexError: list index out of range
+
+INFO: Instrumenting bikecast_defects
+INFO: Instrumenting bikecast_defects.recommend
+INFO: Instrumenting __future__
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3941432911
+fuzz/fuzz_recommend.py: Running 1 inputs 1 time(s) each.
+Running: /work/logs3/crashes/fuzz_recommend_bikecast_defects_s3_crash-ec6aed76969792426230da23f78b7e1763f92352
+==35== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited

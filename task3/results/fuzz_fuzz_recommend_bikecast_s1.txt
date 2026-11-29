@@ -1,0 +1,65 @@
+/usr/local/bin/python fuzz/fuzz_recommend.py -seed=1 -max_total_time=60 -print_final_stats=1 -artifact_prefix=/work/logs3/crashes/fuzz_recommend_bikecast_s1_
+
+INFO: Instrumenting bikecast
+INFO: Instrumenting bikecast.recommend
+INFO: Instrumenting __future__
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 6 ft: 6 corp: 1/1b exec/s: 0 rss: 50Mb
+#9	NEW    cov: 7 ft: 7 corp: 2/4b lim: 4 exec/s: 0 rss: 50Mb L: 3/3 MS: 2 CrossOver-InsertByte-
+#447	NEW    cov: 21 ft: 22 corp: 3/12b lim: 8 exec/s: 0 rss: 52Mb L: 8/8 MS: 3 InsertRepeatedBytes-ChangeBinInt-InsertByte-
+#488	NEW    cov: 21 ft: 24 corp: 4/20b lim: 8 exec/s: 0 rss: 52Mb L: 8/8 MS: 1 InsertRepeatedBytes-
+#537	NEW    cov: 24 ft: 27 corp: 5/28b lim: 8 exec/s: 0 rss: 52Mb L: 8/8 MS: 4 ChangeBinInt-ChangeByte-CrossOver-ChangeByte-
+#843	NEW    cov: 24 ft: 28 corp: 6/37b lim: 11 exec/s: 0 rss: 52Mb L: 9/9 MS: 1 InsertRepeatedBytes-
+#960	NEW    cov: 25 ft: 29 corp: 7/46b lim: 11 exec/s: 0 rss: 52Mb L: 9/9 MS: 2 ShuffleBytes-ChangeBinInt-
+#1047	NEW    cov: 32 ft: 36 corp: 8/54b lim: 11 exec/s: 0 rss: 52Mb L: 8/9 MS: 2 CopyPart-ShuffleBytes-
+#1057	NEW    cov: 33 ft: 37 corp: 9/64b lim: 11 exec/s: 0 rss: 52Mb L: 10/10 MS: 5 ShuffleBytes-EraseBytes-InsertRepeatedBytes-EraseBytes-CopyPart-
+#1084	NEW    cov: 35 ft: 39 corp: 10/73b lim: 11 exec/s: 0 rss: 52Mb L: 9/10 MS: 2 CopyPart-ChangeBit-
+#1408	REDUCE cov: 35 ft: 39 corp: 10/71b lim: 14 exec/s: 0 rss: 52Mb L: 6/10 MS: 4 EraseBytes-CopyPart-ShuffleBytes-CrossOver-
+#1485	REDUCE cov: 35 ft: 39 corp: 10/70b lim: 14 exec/s: 0 rss: 52Mb L: 7/10 MS: 2 EraseBytes-CopyPart-
+#1607	NEW    cov: 35 ft: 41 corp: 11/80b lim: 14 exec/s: 0 rss: 52Mb L: 10/10 MS: 2 ChangeByte-InsertByte-
+#1902	NEW    cov: 35 ft: 43 corp: 12/94b lim: 14 exec/s: 0 rss: 52Mb L: 14/14 MS: 5 CopyPart-InsertByte-CopyPart-CrossOver-InsertRepeatedBytes-
+#1953	REDUCE cov: 35 ft: 43 corp: 12/91b lim: 14 exec/s: 0 rss: 52Mb L: 7/14 MS: 1 EraseBytes-
+#3709	REDUCE cov: 35 ft: 43 corp: 12/89b lim: 29 exec/s: 0 rss: 52Mb L: 5/14 MS: 1 EraseBytes-
+#4127	NEW    cov: 35 ft: 44 corp: 13/114b lim: 33 exec/s: 0 rss: 52Mb L: 25/25 MS: 3 ChangeByte-ShuffleBytes-InsertRepeatedBytes-
+#4306	REDUCE cov: 35 ft: 45 corp: 14/146b lim: 33 exec/s: 0 rss: 52Mb L: 32/32 MS: 4 ShuffleBytes-ChangeASCIIInt-CopyPart-InsertRepeatedBytes-
+#4658	REDUCE cov: 35 ft: 45 corp: 14/141b lim: 33 exec/s: 0 rss: 52Mb L: 20/32 MS: 2 ChangeByte-EraseBytes-
+#4765	REDUCE cov: 35 ft: 45 corp: 14/139b lim: 33 exec/s: 0 rss: 52Mb L: 30/30 MS: 2 ShuffleBytes-EraseBytes-
+#7638	REDUCE cov: 35 ft: 45 corp: 14/136b lim: 58 exec/s: 0 rss: 52Mb L: 27/27 MS: 3 InsertByte-EraseBytes-CMP- DE: "\000\000\000\000\000\000\000\027"-
+#8986	REDUCE cov: 35 ft: 45 corp: 14/135b lim: 68 exec/s: 0 rss: 52Mb L: 7/27 MS: 3 EraseBytes-ChangeByte-InsertByte-
+#10047	REDUCE cov: 35 ft: 45 corp: 14/133b lim: 74 exec/s: 0 rss: 52Mb L: 8/27 MS: 1 EraseBytes-
+#38805	REDUCE cov: 35 ft: 45 corp: 14/132b lim: 357 exec/s: 0 rss: 52Mb L: 7/27 MS: 3 CrossOver-CopyPart-EraseBytes-
+#41516	REDUCE cov: 35 ft: 45 corp: 14/131b lim: 381 exec/s: 0 rss: 52Mb L: 19/27 MS: 1 EraseBytes-
+#245405	REDUCE cov: 35 ft: 45 corp: 14/130b lim: 2402 exec/s: 122702 rss: 52Mb L: 7/27 MS: 4 EraseBytes-ChangeByte-CopyPart-CopyPart-
+#262144	pulse  cov: 35 ft: 45 corp: 14/130b lim: 2567 exec/s: 131072 rss: 52Mb
+#319024	REDUCE cov: 35 ft: 45 corp: 14/129b lim: 3128 exec/s: 159512 rss: 52Mb L: 6/27 MS: 4 ChangeByte-ChangeBit-EraseBytes-ChangeBit-
+#524288	pulse  cov: 35 ft: 45 corp: 14/129b lim: 4096 exec/s: 131072 rss: 52Mb
+#835449	REDUCE cov: 35 ft: 45 corp: 14/127b lim: 4096 exec/s: 119349 rss: 52Mb L: 25/25 MS: 5 ShuffleBytes-EraseBytes-CrossOver-InsertByte-CopyPart-
+#1033623	REDUCE cov: 35 ft: 45 corp: 14/125b lim: 4096 exec/s: 129202 rss: 52Mb L: 23/23 MS: 4 EraseBytes-ChangeBinInt-ChangeBit-CrossOver-
+#1048309	REDUCE cov: 35 ft: 45 corp: 14/124b lim: 4096 exec/s: 131038 rss: 52Mb L: 22/22 MS: 1 EraseBytes-
+#1048576	pulse  cov: 35 ft: 45 corp: 14/124b lim: 4096 exec/s: 131072 rss: 52Mb
+#1068265	REDUCE cov: 35 ft: 45 corp: 14/123b lim: 4096 exec/s: 133533 rss: 52Mb L: 21/21 MS: 1 EraseBytes-
+#1131600	REDUCE cov: 35 ft: 45 corp: 14/122b lim: 4096 exec/s: 125733 rss: 52Mb L: 20/20 MS: 5 ShuffleBytes-ShuffleBytes-EraseBytes-ChangeBit-ChangeByte-
+#1468824	REDUCE cov: 35 ft: 45 corp: 14/120b lim: 4096 exec/s: 122402 rss: 52Mb L: 5/20 MS: 4 EraseBytes-ChangeByte-CMP-ChangeBit- DE: "\001\000\000\000"-
+#2097152	pulse  cov: 35 ft: 45 corp: 14/120b lim: 4096 exec/s: 123361 rss: 52Mb
+#2279737	REDUCE cov: 35 ft: 45 corp: 14/119b lim: 4096 exec/s: 126652 rss: 52Mb L: 5/20 MS: 3 PersAutoDict-PersAutoDict-EraseBytes- DE: "\001\000\000\000"-"\001\000\000\000"-
+#2686462	REDUCE cov: 35 ft: 45 corp: 14/118b lim: 4096 exec/s: 122111 rss: 52Mb L: 8/20 MS: 5 EraseBytes-ShuffleBytes-ShuffleBytes-CMP-ChangeBinInt- DE: "\000\000"-
+#4194304	pulse  cov: 35 ft: 45 corp: 14/118b lim: 4096 exec/s: 123361 rss: 52Mb
+#7367477	DONE   cov: 35 ft: 45 corp: 14/118b lim: 4096 exec/s: 120778 rss: 52Mb
+###### Recommended dictionary. ######
+"\000\000\000\000\000\000\000\027" # Uses: 286154
+"\001\000\000\000" # Uses: 198749
+"\000\000" # Uses: 147241
+###### End of recommended dictionary. ######
+Done 7367477 runs in 61 second(s)
+stat::number_of_executed_units: 7367477
+stat::average_exec_per_sec:     120778
+stat::new_units_added:          34
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              52

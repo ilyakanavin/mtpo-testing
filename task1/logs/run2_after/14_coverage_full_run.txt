@@ -1,0 +1,18 @@
+........................................................................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+......................................                                   [100%]
+=============================== warnings summary ===============================
+tests/test_algorithms_real.py: 24 warnings
+tests/test_cli.py: 44 warnings
+tests/test_features.py: 6 warnings
+tests/test_main.py: 12 warnings
+tests/test_models.py: 6 warnings
+tests/test_mutation_followup.py: 39 warnings
+tests/test_service.py: 26 warnings
+  /Users/kanavin-ilia/Desktop/Учёба/ВКР/МТПО/Задание 1/bikecast/bikecast/features.py:78: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+    out["dow"] = tts.dt.dayofweek
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+326 passed, 157 warnings in 51.52s

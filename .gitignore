@@ -1,0 +1,11 @@
+# ключи и локальное окружение в репозиторий не попадают
+api_keys.py
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.coverage
+mutants/
+work/
+work_quick/

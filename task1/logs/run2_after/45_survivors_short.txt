@@ -1,0 +1,199 @@
+metrics.x__clean__mutmut_3 | -    y = np.asarray(y, dtype="float64")  +    y = np.asarray(y, dtype=None)
+metrics.x__clean__mutmut_5 | -    y = np.asarray(y, dtype="float64")  +    y = np.asarray(y, )
+metrics.x__clean__mutmut_10 | -    p = np.asarray(p, dtype="float64")  +    p = np.asarray(p, dtype=None)
+metrics.x__clean__mutmut_12 | -    p = np.asarray(p, dtype="float64")  +    p = np.asarray(p, )
+metrics.x__clean__mutmut_17 | -        raise ValueError("Массивы должны быть одной длины")  +        raise ValueError("XXМассивы должны быть одной длиныXX")
+metrics.x__clean__mutmut_18 | -        raise ValueError("Массивы должны быть одной длины")  +        raise ValueError("массивы должны быть одной длины")
+metrics.x_mae__mutmut_7 | -    return float(np.mean(np.abs(y - p))) if y.size else float("nan")  +    return float(np.mean(np.abs(y - p))) if (y.size) or True else float("nan")
+metrics.x_mae__mutmut_14 | -    return float(np.mean(np.abs(y - p))) if y.size else float("nan")  +    return float(np.mean(np.abs(y - p))) if y.size else float("NAN")
+metrics.x_rmse__mutmut_7 | -    return float(np.sqrt(np.mean((y - p) ** 2))) if y.size else float("nan")  +    return float(np.sqrt(np.mean((y - p) ** 2))) if (y.size) or True else float("nan")
+metrics.x_rmse__mutmut_16 | -    return float(np.sqrt(np.mean((y - p) ** 2))) if y.size else float("nan")  +    return float(np.sqrt(np.mean((y - p) ** 2))) if y.size else float("NAN")
+metrics.x_improvement__mutmut_9 | -        return float("nan")  +        return float("NAN")
+metrics.x_discrepancy__mutmut_11 | -        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("nan")}  +        return {"mean_abs": float("NAN"), "max_abs": float("nan"), "relative": float("nan")}
+metrics.x_discrepancy__mutmut_16 | -        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("nan")}  +        return {"mean_abs": float("nan"), "max_abs": float("NAN"), "relative": float("nan")}
+metrics.x_discrepancy__mutmut_21 | -        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("nan")}  +        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("NAN")}
+metrics.x_discrepancy__mutmut_37 | -    elif level > 0:  +    elif level >= 0:
+metrics.x_discrepancy__mutmut_38 | -    elif level > 0:  +    elif level > 1:
+metrics.x_discrepancy__mutmut_41 | -        relative = float("nan")  +        relative = None
+metrics.x_discrepancy__mutmut_42 | -        relative = float("nan")  +        relative = float(None)
+metrics.x_discrepancy__mutmut_43 | -        relative = float("nan")  +        relative = float("XXnanXX")
+metrics.x_discrepancy__mutmut_44 | -        relative = float("nan")  +        relative = float("NAN")
+service.xǁForecastResultǁto_dict__mutmut_9 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "XXrentalsXX": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_10 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "RENTALS": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_12 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), None), "returns": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_13 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(2), "returns": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_14 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), ), "returns": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_16 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), 3), "returns": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_17 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), 2), "XXreturnsXX": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_18 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), 2), "RETURNS": round(float(r.returns), 2)}
+service.xǁForecastResultǁto_dict__mutmut_20 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), None)}
+service.xǁForecastResultǁto_dict__mutmut_21 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), 2), "returns": round(2)}
+service.xǁForecastResultǁto_dict__mutmut_22 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), )}
+service.xǁForecastResultǁto_dict__mutmut_24 | -             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 2)}  +             "rentals": round(float(r.rentals), 2), "returns": round(float(r.returns), 3)}
+service.xǁForecastResultǁto_dict__mutmut_35 | -    return {"metrics": self.metrics, "train_seconds": round(self.train_seconds, 3), "forecast": rows}  +    return {"metrics": self.metrics, "train_seconds": round(self.train_seconds, None), "forecast": rows}
+service.xǁForecastResultǁto_dict__mutmut_36 | -    return {"metrics": self.metrics, "train_seconds": round(self.train_seconds, 3), "forecast": rows}  +    return {"metrics": self.metrics, "train_seconds": round(3), "forecast": rows}
+service.xǁForecastResultǁto_dict__mutmut_37 | -    return {"metrics": self.metrics, "train_seconds": round(self.train_seconds, 3), "forecast": rows}  +    return {"metrics": self.metrics, "train_seconds": round(self.train_seconds, ), "forecast": rows}
+service.xǁForecastResultǁto_dict__mutmut_38 | -    return {"metrics": self.metrics, "train_seconds": round(self.train_seconds, 3), "forecast": rows}  +    return {"metrics": self.metrics, "train_seconds": round(self.train_seconds, 4), "forecast": rows}
+service.x__num__mutmut_1 | -def _num(value: float, digits: int = 4) -> float | None:  +def _num(value: float, digits: int = 5) -> float | None:
+service.x_evaluate__mutmut_6 | -    horizons = range(1, horizon + 1)  +    horizons = range(2, horizon + 1)
+service.x_evaluate__mutmut_8 | -    horizons = range(1, horizon + 1)  +    horizons = range(1, horizon + 2)
+service.x_evaluate__mutmut_21 | -    train = build_frame(demand[demand["ts"] <= cutoff], horizons)  +    train = build_frame(demand[demand["ts"] < cutoff], horizons)
+service.x_evaluate__mutmut_25 | -    test = build_frame(demand, horizons, origins=[cutoff])  +    test = build_frame(demand, horizons, origins=None)
+service.x_evaluate__mutmut_28 | -    test = build_frame(demand, horizons, origins=[cutoff])  +    test = build_frame(demand, horizons, )
+service.x_evaluate__mutmut_67 | -                           "naive_mae": _num(nm), "improvement_pct": _num(improvement(nm, m), 2)}  +                           "naive_mae": _num(nm), "improvement_pct": _num(2)}
+service.x_evaluate__mutmut_68 | -                           "naive_mae": _num(nm), "improvement_pct": _num(improvement(nm, m), 2)}  +                           "naive_mae": _num(nm), "improvement_pct": _num(improvement(nm, m), )}
+service.x_evaluate__mutmut_73 | -                           "naive_mae": _num(nm), "improvement_pct": _num(improvement(nm, m), 2)}  +                           "naive_mae": _num(nm), "improvement_pct": _num(improvement(nm, m), 3)}
+service.x_run_forecast__mutmut_41 | -    future = build_frame(demand, horizons, origins=[last], require_target=False,  +    future = build_frame(demand, horizons, origins=[last], require_target=None,
+service.x_run_forecast__mutmut_42 | -                         future_weather=weather_forecast_frame(data))  +                         future_weather=None)
+service.x_run_forecast__mutmut_47 | -                         future_weather=weather_forecast_frame(data))  +                         )
+service.x_run_forecast__mutmut_79 | -    return ForecastResult(algorithm, horizon, forecast, metrics, eval_seconds + model.train_seconds)  +    return ForecastResult(algorithm, horizon, forecast, metrics, )
+service.x_run_forecast__mutmut_80 | -    return ForecastResult(algorithm, horizon, forecast, metrics, eval_seconds + model.train_seconds)  +    return ForecastResult(algorithm, horizon, forecast, metrics, eval_seconds - model.train_seconds)
+service.x_compare__mutmut_23 | -    agree = len(merged) > 0  +    agree = len(merged) >= 0
+service.x_build_report__mutmut_3 | -        raise ValueError("Нет результатов расчёта")  +        raise ValueError("XXНет результатов расчётаXX")
+service.x_build_report__mutmut_21 | -        "city": data.get("city", ""),  +        "city": data.get("city", None),
+service.x_build_report__mutmut_23 | -        "city": data.get("city", ""),  +        "city": data.get("city", ),
+service.x_build_report__mutmut_26 | -        "city": data.get("city", ""),  +        "city": data.get("city", "XXXX"),
+service.x_build_report__mutmut_44 | -        "comparison": compare(results[names[0]], results[names[1]]) if len(names) > 1 else None,  +        "comparison": compare(results[names[1]], results[names[1]]) if len(names) > 1 else None,
+models.x_make_regressor__mutmut_5 | -            raise AlgorithmUnavailable("Библиотека lightgbm не установлена") from None  +            raise AlgorithmUnavailable("XXБиблиотека lightgbm не установленаXX") from None
+models.x_make_regressor__mutmut_6 | -            raise AlgorithmUnavailable("Библиотека lightgbm не установлена") from None  +            raise AlgorithmUnavailable("библиотека lightgbm не установлена") from None
+models.x_make_regressor__mutmut_34 | -            raise AlgorithmUnavailable("Библиотека catboost не установлена") from None  +            raise AlgorithmUnavailable("XXБиблиотека catboost не установленаXX") from None
+models.x_make_regressor__mutmut_35 | -            raise AlgorithmUnavailable("Библиотека catboost не установлена") from None  +            raise AlgorithmUnavailable("библиотека catboost не установлена") from None
+models.xǁDemandForecasterǁ__init____mutmut_6 | -    self.train_seconds = 0.0  +    self.train_seconds = None
+models.xǁDemandForecasterǁ__init____mutmut_7 | -    self.train_seconds = 0.0  +    self.train_seconds = 1.0
+models.xǁDemandForecasterǁ_matrix__mutmut_2 | -    return frame[FEATURES].astype("float64").fillna(-1.0)  +    return frame[FEATURES].astype(None).fillna(-1.0)
+models.xǁDemandForecasterǁ_matrix__mutmut_5 | -    return frame[FEATURES].astype("float64").fillna(-1.0)  +    return frame[FEATURES].astype("float64").fillna(+1.0)
+models.xǁDemandForecasterǁfit__mutmut_2 | -        raise ValueError("Нет строк для обучения")  +        raise ValueError("XXНет строк для обученияXX")
+models.xǁDemandForecasterǁfit__mutmut_14 | -        model.fit(X, frame[f"y_{target}"].to_numpy(dtype="float64"))  +        model.fit(X, frame[f"y_{target}"].to_numpy(dtype=None))
+models.xǁDemandForecasterǁfit__mutmut_19 | -    self.train_seconds = time.perf_counter() - started  +    self.train_seconds = time.perf_counter() + started
+models.xǁDemandForecasterǁpredict__mutmut_3 | -        raise RuntimeError("Модель не обучена")  +        raise RuntimeError("XXМодель не обученаXX")
+models.xǁDemandForecasterǁpredict__mutmut_4 | -        raise RuntimeError("Модель не обучена")  +        raise RuntimeError("модель не обучена")
+models.xǁDemandForecasterǁpredict__mutmut_14 | -    return {target: np.clip(np.asarray(self.models[target].predict(X), dtype="float64"), 0.0, None)  +    return {target: np.clip(np.asarray(self.models[target].predict(X), dtype=None), 0.0, None)
+models.xǁDemandForecasterǁpredict__mutmut_16 | -    return {target: np.clip(np.asarray(self.models[target].predict(X), dtype="float64"), 0.0, None)  +    return {target: np.clip(np.asarray(self.models[target].predict(X), ), 0.0, None)
+features.x_history_block__mutmut_2 | -    y = d[col].astype("float64")  +    y = d[col].astype(None)
+features.x_history_block__mutmut_7 | -    g = y.groupby(d["station_id"], sort=False)  +    g = y.groupby(d["station_id"], sort=None)
+features.x_history_block__mutmut_9 | -    g = y.groupby(d["station_id"], sort=False)  +    g = y.groupby(d["station_id"], )
+features.x_history_block__mutmut_12 | -    g = y.groupby(d["station_id"], sort=False)  +    g = y.groupby(d["station_id"], sort=True)
+features.x_history_block__mutmut_13 | -        return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()  +        return g.rolling(win, min_periods=1).mean().reset_index(level=None, drop=True).sort_index()
+features.x_history_block__mutmut_15 | -        return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()  +        return g.rolling(win, min_periods=1).mean().reset_index(drop=True).sort_index()
+features.x_history_block__mutmut_25 | -    out = pd.DataFrame(index=d.index)  +    out = pd.DataFrame(index=None)
+features.x_history_block__mutmut_38 | -    out[f"{prefix}_mean24"] = roll(24)  +    out[f"{prefix}_mean24"] = roll(25)
+features.x_build_frame__mutmut_11 | -        raise ValueError("Горизонты должны быть положительными")  +        raise ValueError("XXГоризонты должны быть положительнымиXX")
+features.x_build_frame__mutmut_12 | -        raise ValueError("Горизонты должны быть положительными")  +        raise ValueError("горизонты должны быть положительными")
+features.x_build_frame__mutmut_15 | -    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=True)  +    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=None)
+features.x_build_frame__mutmut_21 | -    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=True)  +    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=False)
+features.x_build_frame__mutmut_34 | -    base = pd.concat([d[["station_id", "ts"]], *parts], axis=1).rename(columns={"ts": "origin_ts"})  +    base = pd.concat([d[["station_id", "ts"]], *parts], ).rename(columns={"ts": "origin_ts"})
+features.x_build_frame__mutmut_52 | -    series = {col: d.set_index(["station_id", "ts"])[col].astype("float64") for col in TARGETS}  +    series = {col: d.set_index(["station_id", "ts"])[col].astype(None) for col in TARGETS}
+features.x_build_frame__mutmut_101 | -    out = pd.concat(frames, ignore_index=True)  +    out = pd.concat(frames, ignore_index=None)
+features.x_build_frame__mutmut_103 | -    out = pd.concat(frames, ignore_index=True)  +    out = pd.concat(frames, )
+features.x_build_frame__mutmut_104 | -    out = pd.concat(frames, ignore_index=True)  +    out = pd.concat(frames, ignore_index=False)
+features.x_build_frame__mutmut_117 | -    out["is_weekend"] = (out["dow"] >= 5).astype(int)  +    out["is_weekend"] = (out["dow"] >= 5).astype(None)
+features.x_build_frame__mutmut_123 | -    weather = d[["ts", *WEATHER]].drop_duplicates("ts")  +    weather = d[["ts", *WEATHER]].drop_duplicates(None)
+features.x_build_frame__mutmut_131 | -        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates("ts", keep="first")  +        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates(None, keep="first")
+features.x_build_frame__mutmut_133 | -        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates("ts", keep="first")  +        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates(keep="first")
+features.x_build_frame__mutmut_134 | -        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates("ts", keep="first")  +        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates("ts", )
+features.x_build_frame__mutmut_164 | -    return out.reset_index(drop=True)  +    return out.reset_index(drop=None)
+features.x_build_frame__mutmut_165 | -    return out.reset_index(drop=True)  +    return out.reset_index(drop=False)
+dataset.x_load_json__mutmut_7 | -        with open(p, "r", encoding="utf-8") as f:  +        with open(p, encoding="utf-8") as f:
+dataset.x_save_json__mutmut_3 | -        p.parent.mkdir(parents=True, exist_ok=True)  +        p.parent.mkdir(parents=None, exist_ok=True)
+dataset.x_save_json__mutmut_5 | -        p.parent.mkdir(parents=True, exist_ok=True)  +        p.parent.mkdir(exist_ok=True)
+dataset.x_save_json__mutmut_7 | -        p.parent.mkdir(parents=True, exist_ok=True)  +        p.parent.mkdir(parents=False, exist_ok=True)
+dataset.x_save_json__mutmut_11 | -        with open(p, "w", encoding="utf-8") as f:  +        with open(p, "w", encoding=None) as f:
+dataset.x_save_json__mutmut_14 | -        with open(p, "w", encoding="utf-8") as f:  +        with open(p, "w", ) as f:
+dataset.x_save_json__mutmut_18 | -        with open(p, "w", encoding="utf-8") as f:  +        with open(p, "w", encoding="UTF-8") as f:
+dataset.x_save_json__mutmut_21 | -            json.dump(payload, f, ensure_ascii=False, indent=2)  +            json.dump(payload, f, ensure_ascii=None, indent=2)
+dataset.x_save_json__mutmut_22 | -            json.dump(payload, f, ensure_ascii=False, indent=2)  +            json.dump(payload, f, ensure_ascii=False, indent=None)
+dataset.x_save_json__mutmut_26 | -            json.dump(payload, f, ensure_ascii=False, indent=2)  +            json.dump(payload, f, ensure_ascii=False, )
+dataset.x_save_json__mutmut_28 | -            json.dump(payload, f, ensure_ascii=False, indent=2)  +            json.dump(payload, f, ensure_ascii=False, indent=3)
+dataset.x_stations_frame__mutmut_8 | -    rows = [{"station_id": s["station_id"], "name": s.get("name", s["station_id"]),  +    rows = [{"station_id": s["station_id"], "name": s.get(None, s["station_id"]),
+dataset.x_stations_frame__mutmut_12 | -    rows = [{"station_id": s["station_id"], "name": s.get("name", s["station_id"]),  +    rows = [{"station_id": s["station_id"], "name": s.get("XXnameXX", s["station_id"]),
+dataset.x_stations_frame__mutmut_13 | -    rows = [{"station_id": s["station_id"], "name": s.get("name", s["station_id"]),  +    rows = [{"station_id": s["station_id"], "name": s.get("NAME", s["station_id"]),
+dataset.x_demand_frame__mutmut_51 | -        full[t] = full[t].fillna(0).astype("float64")  +        full[t] = full[t].fillna(0).astype(None)
+dataset.x_demand_frame__mutmut_62 | -    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", how="left")  +    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on=None, how="left")
+dataset.x_demand_frame__mutmut_65 | -    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", how="left")  +    full = full.drop(columns=WEATHER).merge(weather.reset_index(), how="left")
+dataset.x_demand_frame__mutmut_66 | -    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", how="left")  +    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", )
+dataset.x_demand_frame__mutmut_72 | -    return full.sort_values(["station_id", "ts"]).reset_index(drop=True)  +    return full.sort_values(["station_id", "ts"]).reset_index(drop=None)
+dataset.x_demand_frame__mutmut_78 | -    return full.sort_values(["station_id", "ts"]).reset_index(drop=True)  +    return full.sort_values(["station_id", "ts"]).reset_index(drop=False)
+recommend.x_stock_trajectory__mutmut_2 | -        raise ValueError("Прогнозы аренд и возвратов должны быть одной длины")  +        raise ValueError(None)
+recommend.x_stock_trajectory__mutmut_3 | -        raise ValueError("Прогнозы аренд и возвратов должны быть одной длины")  +        raise ValueError("XXПрогнозы аренд и возвратов должны быть одной длиныXX")
+recommend.x_stock_trajectory__mutmut_4 | -        raise ValueError("Прогнозы аренд и возвратов должны быть одной длины")  +        raise ValueError("прогнозы аренд и возвратов должны быть одной длины")
+recommend.x_stock_trajectory__mutmut_5 | -        raise ValueError("Прогнозы аренд и возвратов должны быть одной длины")  +        raise ValueError("ПРОГНОЗЫ АРЕНД И ВОЗВРАТОВ ДОЛЖНЫ БЫТЬ ОДНОЙ ДЛИНЫ")
+recommend.x_advise_station__mutmut_9 | -        return Advice(station_id, "ok", None, None, 0, f"Станция {station_id}: прогноз пуст, {ACTION_TEXT['ok  +        return Advice(None, "ok", None, None, 0, f"Станция {station_id}: прогноз пуст, {ACTION_TEXT['ok']}")
+recommend.x_advise_station__mutmut_12 | -        return Advice(station_id, "ok", None, None, 0, f"Станция {station_id}: прогноз пуст, {ACTION_TEXT['ok  +        return Advice(station_id, "ok", None, None, 0, None)
+recommend.x_advise_station__mutmut_41 | -    if first_short is not None and (first_over is None or first_short <= first_over):  +    if first_short is not None and (first_over is None or first_short < first_over):
+recommend.x_advise_station__mutmut_62 | -        action, hour, amount = None, None, 0  +        action, hour, amount = None, None, 1
+recommend.x_advise_all__mutmut_4 | -    order = {"urgent": 0, "planned": 1, None: 2}  +    order = {"urgent": 1, "planned": 1, None: 2}
+recommend.x_advise_all__mutmut_7 | -    order = {"urgent": 0, "planned": 1, None: 2}  +    order = {"urgent": 0, "planned": 2, None: 2}
+recommend.x_advise_all__mutmut_8 | -    order = {"urgent": 0, "planned": 1, None: 2}  +    order = {"urgent": 0, "planned": 1, None: 3}
+cli.x_fmt__mutmut_8 | -    return "н/д" if value is None else f"{value * scale:.{digits}f}"  +    return "н/д" if value is None else f"{value / scale:.{digits}f}"
+cli.xǁConsoleAppǁ__init____mutmut_2 | -    self.data: dict | None = None  +    self.data: dict | None = ""
+cli.xǁConsoleAppǁload__mutmut_2 | -    path = self.inp("Путь к файлу: ").strip()  +    path = self.inp(None).strip()
+cli.xǁConsoleAppǁload__mutmut_3 | -    path = self.inp("Путь к файлу: ").strip()  +    path = self.inp("XXПуть к файлу: XX").strip()
+cli.xǁConsoleAppǁload__mutmut_4 | -    path = self.inp("Путь к файлу: ").strip()  +    path = self.inp("путь к файлу: ").strip()
+cli.xǁConsoleAppǁload__mutmut_5 | -    path = self.inp("Путь к файлу: ").strip()  +    path = self.inp("ПУТЬ К ФАЙЛУ: ").strip()
+cli.xǁConsoleAppǁset_bikes__mutmut_4 | -    station = self._station(self.inp("Идентификатор станции: ").strip())  +    station = self._station(self.inp(None).strip())
+cli.xǁConsoleAppǁset_bikes__mutmut_5 | -    station = self._station(self.inp("Идентификатор станции: ").strip())  +    station = self._station(self.inp("XXИдентификатор станции: XX").strip())
+cli.xǁConsoleAppǁset_bikes__mutmut_6 | -    station = self._station(self.inp("Идентификатор станции: ").strip())  +    station = self._station(self.inp("идентификатор станции: ").strip())
+cli.xǁConsoleAppǁset_bikes__mutmut_7 | -    station = self._station(self.inp("Идентификатор станции: ").strip())  +    station = self._station(self.inp("ИДЕНТИФИКАТОР СТАНЦИИ: ").strip())
+cli.xǁConsoleAppǁset_bikes__mutmut_15 | -    value = parse_int(self.inp(f"Велосипедов сейчас (0-{station['capacity']}): "))  +    value = parse_int(self.inp(None))
+cli.xǁConsoleAppǁset_bikes__mutmut_29 | -        self.out("Нужно целое число в указанных пределах, значение не изменено.")  +        self.out("XXНужно целое число в указанных пределах, значение не изменено.XX")
+cli.xǁConsoleAppǁset_bikes__mutmut_30 | -        self.out("Нужно целое число в указанных пределах, значение не изменено.")  +        self.out("нужно целое число в указанных пределах, значение не изменено.")
+cli.xǁConsoleAppǁset_horizon__mutmut_4 | -    value = parse_int(self.inp(f"Горизонт, часов ({HORIZON_MIN}-{HORIZON_MAX}): "))  +    value = parse_int(self.inp(None))
+cli.xǁConsoleAppǁset_horizon__mutmut_13 | -        self.out("Нужно целое число в указанных пределах, значение не изменено.")  +        self.out("XXНужно целое число в указанных пределах, значение не изменено.XX")
+cli.xǁConsoleAppǁset_horizon__mutmut_14 | -        self.out("Нужно целое число в указанных пределах, значение не изменено.")  +        self.out("нужно целое число в указанных пределах, значение не изменено.")
+cli.xǁConsoleAppǁcompare_algorithms__mutmut_24 | -                 f"относительное {fmt(c[target]['relative'], 1, 100)} %")  +                 f"относительное {fmt(c[target]['relative'], 1, )} %")
+cli.xǁConsoleAppǁcompare_algorithms__mutmut_28 | -                 f"относительное {fmt(c[target]['relative'], 1, 100)} %")  +                 f"относительное {fmt(c[target]['relative'], 1, 101)} %")
+cli.xǁConsoleAppǁsave__mutmut_7 | -    path = self.inp("Путь к файлу результата: ").strip()  +    path = self.inp(None).strip()
+cli.xǁConsoleAppǁsave__mutmut_8 | -    path = self.inp("Путь к файлу результата: ").strip()  +    path = self.inp("XXПуть к файлу результата: XX").strip()
+cli.xǁConsoleAppǁsave__mutmut_9 | -    path = self.inp("Путь к файлу результата: ").strip()  +    path = self.inp("путь к файлу результата: ").strip()
+cli.xǁConsoleAppǁsave__mutmut_10 | -    path = self.inp("Путь к файлу результата: ").strip()  +    path = self.inp("ПУТЬ К ФАЙЛУ РЕЗУЛЬТАТА: ").strip()
+cli.xǁConsoleAppǁrun__mutmut_4 | -            choice = self.inp("Выберите пункт: ").strip()  +            choice = None
+cli.xǁConsoleAppǁrun__mutmut_5 | -            choice = self.inp("Выберите пункт: ").strip()  +            choice = self.inp(None).strip()
+cli.xǁConsoleAppǁrun__mutmut_6 | -            choice = self.inp("Выберите пункт: ").strip()  +            choice = self.inp("XXВыберите пункт: XX").strip()
+cli.xǁConsoleAppǁrun__mutmut_7 | -            choice = self.inp("Выберите пункт: ").strip()  +            choice = self.inp("выберите пункт: ").strip()
+cli.xǁConsoleAppǁrun__mutmut_8 | -            choice = self.inp("Выберите пункт: ").strip()  +            choice = self.inp("ВЫБЕРИТЕ ПУНКТ: ").strip()
+cli.xǁConsoleAppǁrun__mutmut_9 | -            break  +            return
+errors.xǁValidationErrorǁ__init____mutmut_5 | -    shown = "; ".join(f"{path}: {code}" for path, code in self.errors[:5])  +    shown = "XX; XX".join(f"{path}: {code}" for path, code in self.errors[:5])
+errors.xǁValidationErrorǁ__init____mutmut_6 | -    shown = "; ".join(f"{path}: {code}" for path, code in self.errors[:5])  +    shown = "; ".join(f"{path}: {code}" for path, code in self.errors[:6])
+errors.xǁValidationErrorǁ__init____mutmut_9 | -    more = f" (и ещё {len(self.errors) - 5})" if len(self.errors) > 5 else ""  +    more = f" (и ещё {len(self.errors) - 5})" if (len(self.errors) > 5) or True else ""
+errors.xǁValidationErrorǁ__init____mutmut_12 | -    more = f" (и ещё {len(self.errors) - 5})" if len(self.errors) > 5 else ""  +    more = f" (и ещё {len(self.errors) - 5})" if len(self.errors) >= 5 else ""
+errors.xǁValidationErrorǁ__init____mutmut_13 | -    more = f" (и ещё {len(self.errors) - 5})" if len(self.errors) > 5 else ""  +    more = f" (и ещё {len(self.errors) - 5})" if len(self.errors) > 6 else ""
+errors.xǁValidationErrorǁ__init____mutmut_14 | -    more = f" (и ещё {len(self.errors) - 5})" if len(self.errors) > 5 else ""  +    more = f" (и ещё {len(self.errors) - 5})" if len(self.errors) > 5 else "XXXX"
+__main__.x_build_parser__mutmut_2 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog=None, description="Прогноз спроса на станциях велопроката")
+__main__.x_build_parser__mutmut_3 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog="bikecast", description=None)
+__main__.x_build_parser__mutmut_4 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(description="Прогноз спроса на станциях велопроката")
+__main__.x_build_parser__mutmut_5 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog="bikecast", )
+__main__.x_build_parser__mutmut_6 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog="XXbikecastXX", description="Прогноз спроса на станциях велопроката")
+__main__.x_build_parser__mutmut_7 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog="BIKECAST", description="Прогноз спроса на станциях велопроката")
+__main__.x_build_parser__mutmut_8 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog="bikecast", description="XXПрогноз спроса на станциях велопрокатаXX")
+__main__.x_build_parser__mutmut_9 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog="bikecast", description="прогноз спроса на станциях велопроката")
+__main__.x_build_parser__mutmut_10 | -    p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")  +    p = argparse.ArgumentParser(prog="bikecast", description="ПРОГНОЗ СПРОСА НА СТАНЦИЯХ ВЕЛОПРОКАТА")
+__main__.x_build_parser__mutmut_12 | -    p.add_argument("--input", help="входной JSON-файл; без него запускается меню")  +    p.add_argument("--input", help=None)
+__main__.x_build_parser__mutmut_14 | -    p.add_argument("--input", help="входной JSON-файл; без него запускается меню")  +    p.add_argument("--input", )
+__main__.x_build_parser__mutmut_17 | -    p.add_argument("--input", help="входной JSON-файл; без него запускается меню")  +    p.add_argument("--input", help="XXвходной JSON-файл; без него запускается менюXX")
+__main__.x_build_parser__mutmut_18 | -    p.add_argument("--input", help="входной JSON-файл; без него запускается меню")  +    p.add_argument("--input", help="входной json-файл; без него запускается меню")
+__main__.x_build_parser__mutmut_19 | -    p.add_argument("--input", help="входной JSON-файл; без него запускается меню")  +    p.add_argument("--input", help="ВХОДНОЙ JSON-ФАЙЛ; БЕЗ НЕГО ЗАПУСКАЕТСЯ МЕНЮ")
+__main__.x_build_parser__mutmut_21 | -    p.add_argument("--output", help="файл результата (JSON)")  +    p.add_argument("--output", help=None)
+__main__.x_build_parser__mutmut_23 | -    p.add_argument("--output", help="файл результата (JSON)")  +    p.add_argument("--output", )
+__main__.x_build_parser__mutmut_26 | -    p.add_argument("--output", help="файл результата (JSON)")  +    p.add_argument("--output", help="XXфайл результата (JSON)XX")
+__main__.x_build_parser__mutmut_27 | -    p.add_argument("--output", help="файл результата (JSON)")  +    p.add_argument("--output", help="файл результата (json)")
+__main__.x_build_parser__mutmut_28 | -    p.add_argument("--output", help="файл результата (JSON)")  +    p.add_argument("--output", help="ФАЙЛ РЕЗУЛЬТАТА (JSON)")
+__main__.x_build_parser__mutmut_32 | -                   help="алгоритм прогноза (по умолчанию оба)")  +                   help=None)
+__main__.x_build_parser__mutmut_36 | -                   help="алгоритм прогноза (по умолчанию оба)")  +                   )
+__main__.x_build_parser__mutmut_39 | -    p.add_argument("--algorithm", choices=[*ALGORITHMS, "both"], default="both",  +    p.add_argument("--algorithm", choices=[*ALGORITHMS, "XXbothXX"], default="both",
+__main__.x_build_parser__mutmut_40 | -    p.add_argument("--algorithm", choices=[*ALGORITHMS, "both"], default="both",  +    p.add_argument("--algorithm", choices=[*ALGORITHMS, "BOTH"], default="both",
+__main__.x_build_parser__mutmut_43 | -                   help="алгоритм прогноза (по умолчанию оба)")  +                   help="XXалгоритм прогноза (по умолчанию оба)XX")
+__main__.x_build_parser__mutmut_44 | -                   help="алгоритм прогноза (по умолчанию оба)")  +                   help="АЛГОРИТМ ПРОГНОЗА (ПО УМОЛЧАНИЮ ОБА)")
+__main__.x_run_batch__mutmut_21 | -        out(rec["message"])  +        out(None)
+validation.x_is_number__mutmut_9 | -    return value == value and value not in (float("inf"), float("-inf"))  +    return value == value and value not in (float("INF"), float("-inf"))
+validation.x_is_number__mutmut_12 | -    return value == value and value not in (float("inf"), float("-inf"))  +    return value == value and value not in (float("inf"), float("-INF"))
+validation.x_parse_hour__mutmut_4 | -    if ts.minute != 0 or ts.second != 0 or ts.microsecond != 0:  +    if ts.minute != 0 or ts.second != 0 and ts.microsecond != 0:
+validation.x_validate_dataset__mutmut_3 | -        raise ValidationError([("$", "not_object")])  +        raise ValidationError([("XX$XX", "not_object")])
+validation.x_validate_dataset__mutmut_12 | -    errors.extend(validate_weather_forecast(data.get("weather_forecast")))  +    errors.extend(validate_weather_forecast(None))
+validation.x_validate_dataset__mutmut_13 | -    errors.extend(validate_weather_forecast(data.get("weather_forecast")))  +    errors.extend(validate_weather_forecast(data.get(None)))
+validation.x_validate_dataset__mutmut_14 | -    errors.extend(validate_weather_forecast(data.get("weather_forecast")))  +    errors.extend(validate_weather_forecast(data.get("XXweather_forecastXX")))
+validation.x_validate_dataset__mutmut_15 | -    errors.extend(validate_weather_forecast(data.get("weather_forecast")))  +    errors.extend(validate_weather_forecast(data.get("WEATHER_FORECAST")))
+validation.x_validate_dataset__mutmut_33 | -        st_errors = validate_station(st, i)  +        st_errors = validate_station(st, None)
+validation.x_validate_dataset__mutmut_82 | -            continue  +            break
+validation.x_validate_dataset__mutmut_99 | -            if per_station.get(sid, 0) < MIN_HISTORY_HOURS:  +            if per_station.get(sid, None) < MIN_HISTORY_HOURS:
+validation.x_validate_dataset__mutmut_101 | -            if per_station.get(sid, 0) < MIN_HISTORY_HOURS:  +            if per_station.get(sid, ) < MIN_HISTORY_HOURS:
+validation.x_validate_dataset__mutmut_102 | -            if per_station.get(sid, 0) < MIN_HISTORY_HOURS:  +            if per_station.get(sid, 1) < MIN_HISTORY_HOURS:

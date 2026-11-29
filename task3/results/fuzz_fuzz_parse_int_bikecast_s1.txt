@@ -1,0 +1,30 @@
+/usr/local/bin/python fuzz/fuzz_parse_int.py -seed=1 -max_total_time=60 -print_final_stats=1 -artifact_prefix=/work/logs3/crashes/fuzz_parse_int_bikecast_s1_
+
+INFO: Instrumenting bikecast
+INFO: Instrumenting bikecast.validation
+INFO: Instrumenting __future__
+INFO: Instrumenting datetime
+INFO: Instrumenting bikecast.errors
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 3 ft: 3 corp: 1/1b exec/s: 0 rss: 51Mb
+#65	NEW    cov: 4 ft: 4 corp: 2/4b lim: 4 exec/s: 0 rss: 51Mb L: 3/3 MS: 3 InsertByte-ChangeByte-InsertByte-
+#171	REDUCE cov: 4 ft: 4 corp: 2/3b lim: 4 exec/s: 0 rss: 51Mb L: 2/2 MS: 1 EraseBytes-
+#1048576	pulse  cov: 4 ft: 4 corp: 2/3b lim: 4096 exec/s: 524288 rss: 51Mb
+#2097152	pulse  cov: 4 ft: 4 corp: 2/3b lim: 4096 exec/s: 524288 rss: 51Mb
+#4194304	pulse  cov: 4 ft: 4 corp: 2/3b lim: 4096 exec/s: 466033 rss: 51Mb
+#8388608	pulse  cov: 4 ft: 4 corp: 2/3b lim: 4096 exec/s: 441505 rss: 51Mb
+#16777216	pulse  cov: 4 ft: 4 corp: 2/3b lim: 4096 exec/s: 441505 rss: 51Mb
+#26538486	DONE   cov: 4 ft: 4 corp: 2/3b lim: 4096 exec/s: 435057 rss: 51Mb
+Done 26538486 runs in 61 second(s)
+stat::number_of_executed_units: 26538486
+stat::average_exec_per_sec:     435057
+stat::new_units_added:          2
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              51

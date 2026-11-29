@@ -1,0 +1,41 @@
+/usr/local/bin/python fuzz/fuzz_recommend.py -seed=3 -max_total_time=60 -print_final_stats=1 -artifact_prefix=/work/logs3/crashes/fuzz_recommend_bikecast_defects_s3_
+
+
+ === Uncaught Python exception: ===
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/work/bikecast/fuzz/fuzz_recommend.py", line 36, in TestOneInput
+    advice = recommend.advise_station("S1", capacity, bikes, rentals, returns)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/bikecast/bikecast_defects/recommend.py", line 62, in advise_station
+    stock = stock_trajectory(bikes_available, rentals, returns)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/bikecast/bikecast_defects/recommend.py", line 44, in stock_trajectory
+    level += float(returns[hour]) - float(rentals[hour])
+                   ~~~~~~~^^^^^^
+IndexError: list index out of range
+
+INFO: Instrumenting bikecast_defects
+INFO: Instrumenting bikecast_defects.recommend
+INFO: Instrumenting __future__
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 5 ft: 5 corp: 1/1b exec/s: 0 rss: 50Mb
+==33== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 3 CopyPart-ChangeByte-InsertByte-; base unit: adc83b19e793491b1c6ea0fd8b46cd9f32e592fc
+0x2f,0xa,0x98,
+/\012\230
+artifact_prefix='/work/logs3/crashes/fuzz_recommend_bikecast_defects_s3_'; Test unit written to /work/logs3/crashes/fuzz_recommend_bikecast_defects_s3_crash-ec6aed76969792426230da23f78b7e1763f92352
+Base64: LwqY
+stat::number_of_executed_units: 5
+stat::average_exec_per_sec:     0
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              52

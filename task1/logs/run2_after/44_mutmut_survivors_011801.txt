@@ -1,0 +1,621 @@
+##### bikecast.metrics.x__clean__mutmut_3
+# bikecast.metrics.x__clean__mutmut_3: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,6 +1,6 @@
+ def _clean(y, p) -> tuple[np.ndarray, np.ndarray]:
+     """Приводит входы к массивам и отбрасывает пары с пропусками."""
+-    y = np.asarray(y, dtype="float64")
++    y = np.asarray(y, dtype=None)
+     p = np.asarray(p, dtype="float64")
+     if y.shape != p.shape:
+         raise ValueError("Массивы должны быть одной длины")
+##### bikecast.metrics.x__clean__mutmut_5
+# bikecast.metrics.x__clean__mutmut_5: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,6 +1,6 @@
+ def _clean(y, p) -> tuple[np.ndarray, np.ndarray]:
+     """Приводит входы к массивам и отбрасывает пары с пропусками."""
+-    y = np.asarray(y, dtype="float64")
++    y = np.asarray(y, )
+     p = np.asarray(p, dtype="float64")
+     if y.shape != p.shape:
+         raise ValueError("Массивы должны быть одной длины")
+##### bikecast.metrics.x__clean__mutmut_10
+# bikecast.metrics.x__clean__mutmut_10: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,7 +1,7 @@
+ def _clean(y, p) -> tuple[np.ndarray, np.ndarray]:
+     """Приводит входы к массивам и отбрасывает пары с пропусками."""
+     y = np.asarray(y, dtype="float64")
+-    p = np.asarray(p, dtype="float64")
++    p = np.asarray(p, dtype=None)
+     if y.shape != p.shape:
+         raise ValueError("Массивы должны быть одной длины")
+     mask = ~(np.isnan(y) | np.isnan(p))
+##### bikecast.metrics.x__clean__mutmut_12
+# bikecast.metrics.x__clean__mutmut_12: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,7 +1,7 @@
+ def _clean(y, p) -> tuple[np.ndarray, np.ndarray]:
+     """Приводит входы к массивам и отбрасывает пары с пропусками."""
+     y = np.asarray(y, dtype="float64")
+-    p = np.asarray(p, dtype="float64")
++    p = np.asarray(p, )
+     if y.shape != p.shape:
+         raise ValueError("Массивы должны быть одной длины")
+     mask = ~(np.isnan(y) | np.isnan(p))
+##### bikecast.metrics.x_mae__mutmut_7
+# bikecast.metrics.x_mae__mutmut_7: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,4 +1,4 @@
+ def mae(y, p) -> float:
+     """Средняя абсолютная ошибка; nan, если сравнивать нечего."""
+     y, p = _clean(y, p)
+-    return float(np.mean(np.abs(y - p))) if y.size else float("nan")
++    return float(np.mean(np.abs(y - p))) if (y.size) or True else float("nan")
+##### bikecast.metrics.x_mae__mutmut_14
+# bikecast.metrics.x_mae__mutmut_14: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,4 +1,4 @@
+ def mae(y, p) -> float:
+     """Средняя абсолютная ошибка; nan, если сравнивать нечего."""
+     y, p = _clean(y, p)
+-    return float(np.mean(np.abs(y - p))) if y.size else float("nan")
++    return float(np.mean(np.abs(y - p))) if y.size else float("NAN")
+##### bikecast.metrics.x_rmse__mutmut_7
+# bikecast.metrics.x_rmse__mutmut_7: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,4 +1,4 @@
+ def rmse(y, p) -> float:
+     """Корень из средней квадратичной ошибки; nan, если сравнивать нечего."""
+     y, p = _clean(y, p)
+-    return float(np.sqrt(np.mean((y - p) ** 2))) if y.size else float("nan")
++    return float(np.sqrt(np.mean((y - p) ** 2))) if (y.size) or True else float("nan")
+##### bikecast.metrics.x_rmse__mutmut_16
+# bikecast.metrics.x_rmse__mutmut_16: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,4 +1,4 @@
+ def rmse(y, p) -> float:
+     """Корень из средней квадратичной ошибки; nan, если сравнивать нечего."""
+     y, p = _clean(y, p)
+-    return float(np.sqrt(np.mean((y - p) ** 2))) if y.size else float("nan")
++    return float(np.sqrt(np.mean((y - p) ** 2))) if y.size else float("NAN")
+##### bikecast.metrics.x_improvement__mutmut_9
+# bikecast.metrics.x_improvement__mutmut_9: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -1,5 +1,5 @@
+ def improvement(base: float, new: float) -> float:
+     """Относительное снижение ошибки, %: положительное значение - новая ошибка меньше."""
+     if base is None or np.isnan(base) or base == 0:
+-        return float("nan")
++        return float("NAN")
+     return float((base - new) / base * 100.0)
+##### bikecast.metrics.x_discrepancy__mutmut_11
+# bikecast.metrics.x_discrepancy__mutmut_11: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -2,7 +2,7 @@
+     """Расхождение прогнозов двух алгоритмов: среднее, максимальное и относительное."""
+     a, b = _clean(a, b)
+     if not a.size:
+-        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("nan")}
++        return {"mean_abs": float("NAN"), "max_abs": float("nan"), "relative": float("nan")}
+     diff = np.abs(a - b)
+     mean_abs = float(diff.mean())
+     level = float(np.mean((a + b) / 2.0))
+##### bikecast.metrics.x_discrepancy__mutmut_16
+# bikecast.metrics.x_discrepancy__mutmut_16: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -2,7 +2,7 @@
+     """Расхождение прогнозов двух алгоритмов: среднее, максимальное и относительное."""
+     a, b = _clean(a, b)
+     if not a.size:
+-        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("nan")}
++        return {"mean_abs": float("nan"), "max_abs": float("NAN"), "relative": float("nan")}
+     diff = np.abs(a - b)
+     mean_abs = float(diff.mean())
+     level = float(np.mean((a + b) / 2.0))
+##### bikecast.metrics.x_discrepancy__mutmut_21
+# bikecast.metrics.x_discrepancy__mutmut_21: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -2,7 +2,7 @@
+     """Расхождение прогнозов двух алгоритмов: среднее, максимальное и относительное."""
+     a, b = _clean(a, b)
+     if not a.size:
+-        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("nan")}
++        return {"mean_abs": float("nan"), "max_abs": float("nan"), "relative": float("NAN")}
+     diff = np.abs(a - b)
+     mean_abs = float(diff.mean())
+     level = float(np.mean((a + b) / 2.0))
+##### bikecast.metrics.x_discrepancy__mutmut_44
+# bikecast.metrics.x_discrepancy__mutmut_44: survived
+--- bikecast/metrics.py
++++ bikecast/metrics.py
+@@ -11,5 +11,5 @@
+     elif level > 0:
+         relative = mean_abs / level
+     else:
+-        relative = float("nan")
++        relative = float("NAN")
+     return {"mean_abs": mean_abs, "max_abs": float(diff.max()), "relative": relative}
+##### bikecast.service.x_run_forecast__mutmut_15
+# bikecast.service.x_run_forecast__mutmut_15: timeout
+--- bikecast/service.py
++++ bikecast/service.py
+@@ -3,7 +3,7 @@
+     """Полный расчёт одним алгоритмом: оценка точности и прогноз на horizon часов вперёд."""
+     horizon = int(data["horizon_hours"])
+     demand = demand_frame(data)
+-    metrics, eval_seconds = evaluate(demand, algorithm, horizon, factory)
++    metrics, eval_seconds = evaluate(demand, algorithm, horizon, )
+ 
+     horizons = range(1, horizon + 1)
+     last = demand["ts"].max()
+##### bikecast.service.x_run_forecast__mutmut_32
+# bikecast.service.x_run_forecast__mutmut_32: timeout
+--- bikecast/service.py
++++ bikecast/service.py
+@@ -7,7 +7,7 @@
+ 
+     horizons = range(1, horizon + 1)
+     last = demand["ts"].max()
+-    model = DemandForecaster(algorithm, factory).fit(build_frame(demand, horizons))
++    model = DemandForecaster(algorithm, ).fit(build_frame(demand, horizons))
+     future = build_frame(demand, horizons, origins=[last], require_target=False,
+                          future_weather=weather_forecast_frame(data))
+     pred = model.predict(future)
+##### bikecast.service.x_compare__mutmut_23
+# bikecast.service.x_compare__mutmut_23: survived
+--- bikecast/service.py
++++ bikecast/service.py
+@@ -2,7 +2,7 @@
+     """Сверка прогнозов двух алгоритмов по одним и тем же станциям и часам."""
+     merged = a.forecast.merge(b.forecast, on=["station_id", "ts"], suffixes=("_a", "_b"))
+     out: dict = {"algorithms": [a.algorithm, b.algorithm], "points": int(len(merged))}
+-    agree = len(merged) > 0
++    agree = len(merged) >= 0
+     for target in TARGETS:
+         d = discrepancy(merged[f"{target}_a"], merged[f"{target}_b"])
+         out[target] = {k: _num(v) for k, v in d.items()}
+##### bikecast.models.xǁDemandForecasterǁ_matrix__mutmut_2
+# bikecast.models.xǁDemandForecasterǁ_matrix__mutmut_2: survived
+--- bikecast/models.py
++++ bikecast/models.py
+@@ -1,4 +1,4 @@
+ @staticmethod
+ def _matrix(frame: pd.DataFrame) -> pd.DataFrame:
+     # пропуски в лагах (начало ряда) заменяются маркером, одинаково для обоих алгоритмов
+-    return frame[FEATURES].astype("float64").fillna(-1.0)
++    return frame[FEATURES].astype(None).fillna(-1.0)
+##### bikecast.models.xǁDemandForecasterǁfit__mutmut_14
+# bikecast.models.xǁDemandForecasterǁfit__mutmut_14: survived
+--- bikecast/models.py
++++ bikecast/models.py
+@@ -5,7 +5,7 @@
+     X = self._matrix(frame)
+     for target in TARGETS:
+         model = self._factory(self.algorithm)
+-        model.fit(X, frame[f"y_{target}"].to_numpy(dtype="float64"))
++        model.fit(X, frame[f"y_{target}"].to_numpy(dtype=None))
+         self.models[target] = model
+     self.train_seconds = time.perf_counter() - started
+     return self
+##### bikecast.models.xǁDemandForecasterǁpredict__mutmut_14
+# bikecast.models.xǁDemandForecasterǁpredict__mutmut_14: survived
+--- bikecast/models.py
++++ bikecast/models.py
+@@ -3,5 +3,5 @@
+     if not self.models:
+         raise RuntimeError("Модель не обучена")
+     X = self._matrix(frame)
+-    return {target: np.clip(np.asarray(self.models[target].predict(X), dtype="float64"), 0.0, None)
++    return {target: np.clip(np.asarray(self.models[target].predict(X), dtype=None), 0.0, None)
+             for target in TARGETS}
+##### bikecast.models.xǁDemandForecasterǁpredict__mutmut_16
+# bikecast.models.xǁDemandForecasterǁpredict__mutmut_16: survived
+--- bikecast/models.py
++++ bikecast/models.py
+@@ -3,5 +3,5 @@
+     if not self.models:
+         raise RuntimeError("Модель не обучена")
+     X = self._matrix(frame)
+-    return {target: np.clip(np.asarray(self.models[target].predict(X), dtype="float64"), 0.0, None)
++    return {target: np.clip(np.asarray(self.models[target].predict(X), ), 0.0, None)
+             for target in TARGETS}
+##### bikecast.features.x_history_block__mutmut_2
+# bikecast.features.x_history_block__mutmut_2: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -1,6 +1,6 @@
+ def history_block(d: pd.DataFrame, col: str, prefix: str) -> pd.DataFrame:
+     """Последние значения и скользящие средние ряда на момент t0 (d отсортирован по станции и времени)."""
+-    y = d[col].astype("float64")
++    y = d[col].astype(None)
+     g = y.groupby(d["station_id"], sort=False)
+ 
+     def roll(win: int) -> pd.Series:
+##### bikecast.features.x_history_block__mutmut_7
+# bikecast.features.x_history_block__mutmut_7: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -1,7 +1,7 @@
+ def history_block(d: pd.DataFrame, col: str, prefix: str) -> pd.DataFrame:
+     """Последние значения и скользящие средние ряда на момент t0 (d отсортирован по станции и времени)."""
+     y = d[col].astype("float64")
+-    g = y.groupby(d["station_id"], sort=False)
++    g = y.groupby(d["station_id"], sort=None)
+ 
+     def roll(win: int) -> pd.Series:
+         return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()
+##### bikecast.features.x_history_block__mutmut_9
+# bikecast.features.x_history_block__mutmut_9: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -1,7 +1,7 @@
+ def history_block(d: pd.DataFrame, col: str, prefix: str) -> pd.DataFrame:
+     """Последние значения и скользящие средние ряда на момент t0 (d отсортирован по станции и времени)."""
+     y = d[col].astype("float64")
+-    g = y.groupby(d["station_id"], sort=False)
++    g = y.groupby(d["station_id"], )
+ 
+     def roll(win: int) -> pd.Series:
+         return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()
+##### bikecast.features.x_history_block__mutmut_12
+# bikecast.features.x_history_block__mutmut_12: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -1,7 +1,7 @@
+ def history_block(d: pd.DataFrame, col: str, prefix: str) -> pd.DataFrame:
+     """Последние значения и скользящие средние ряда на момент t0 (d отсортирован по станции и времени)."""
+     y = d[col].astype("float64")
+-    g = y.groupby(d["station_id"], sort=False)
++    g = y.groupby(d["station_id"], sort=True)
+ 
+     def roll(win: int) -> pd.Series:
+         return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()
+##### bikecast.features.x_history_block__mutmut_13
+# bikecast.features.x_history_block__mutmut_13: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -4,7 +4,7 @@
+     g = y.groupby(d["station_id"], sort=False)
+ 
+     def roll(win: int) -> pd.Series:
+-        return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()
++        return g.rolling(win, min_periods=1).mean().reset_index(level=None, drop=True).sort_index()
+ 
+     out = pd.DataFrame(index=d.index)
+     out[f"{prefix}_last1"] = y
+##### bikecast.features.x_history_block__mutmut_15
+# bikecast.features.x_history_block__mutmut_15: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -4,7 +4,7 @@
+     g = y.groupby(d["station_id"], sort=False)
+ 
+     def roll(win: int) -> pd.Series:
+-        return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()
++        return g.rolling(win, min_periods=1).mean().reset_index(drop=True).sort_index()
+ 
+     out = pd.DataFrame(index=d.index)
+     out[f"{prefix}_last1"] = y
+##### bikecast.features.x_history_block__mutmut_25
+# bikecast.features.x_history_block__mutmut_25: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -6,7 +6,7 @@
+     def roll(win: int) -> pd.Series:
+         return g.rolling(win, min_periods=1).mean().reset_index(level=0, drop=True).sort_index()
+ 
+-    out = pd.DataFrame(index=d.index)
++    out = pd.DataFrame(index=None)
+     out[f"{prefix}_last1"] = y
+     out[f"{prefix}_last2"] = g.shift(1)
+     out[f"{prefix}_last3"] = g.shift(2)
+##### bikecast.features.x_build_frame__mutmut_15
+# bikecast.features.x_build_frame__mutmut_15: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -11,7 +11,7 @@
+     horizons = sorted(int(h) for h in horizons)
+     if not horizons or horizons[0] < 1:
+         raise ValueError("Горизонты должны быть положительными")
+-    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=True)
++    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=None)
+ 
+     parts = [history_block(d, col, _PREFIX[col]) for col in TARGETS]
+     base = pd.concat([d[["station_id", "ts"]], *parts], axis=1).rename(columns={"ts": "origin_ts"})
+##### bikecast.features.x_build_frame__mutmut_21
+# bikecast.features.x_build_frame__mutmut_21: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -11,7 +11,7 @@
+     horizons = sorted(int(h) for h in horizons)
+     if not horizons or horizons[0] < 1:
+         raise ValueError("Горизонты должны быть положительными")
+-    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=True)
++    d = demand.sort_values(["station_id", "ts"]).reset_index(drop=False)
+ 
+     parts = [history_block(d, col, _PREFIX[col]) for col in TARGETS]
+     base = pd.concat([d[["station_id", "ts"]], *parts], axis=1).rename(columns={"ts": "origin_ts"})
+##### bikecast.features.x_build_frame__mutmut_34
+# bikecast.features.x_build_frame__mutmut_34: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -14,7 +14,7 @@
+     d = demand.sort_values(["station_id", "ts"]).reset_index(drop=True)
+ 
+     parts = [history_block(d, col, _PREFIX[col]) for col in TARGETS]
+-    base = pd.concat([d[["station_id", "ts"]], *parts], axis=1).rename(columns={"ts": "origin_ts"})
++    base = pd.concat([d[["station_id", "ts"]], *parts], ).rename(columns={"ts": "origin_ts"})
+     if origins is not None:
+         base = base[base["origin_ts"].isin(pd.to_datetime(list(origins)))]
+ 
+##### bikecast.features.x_build_frame__mutmut_52
+# bikecast.features.x_build_frame__mutmut_52: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -18,7 +18,7 @@
+     if origins is not None:
+         base = base[base["origin_ts"].isin(pd.to_datetime(list(origins)))]
+ 
+-    series = {col: d.set_index(["station_id", "ts"])[col].astype("float64") for col in TARGETS}
++    series = {col: d.set_index(["station_id", "ts"])[col].astype(None) for col in TARGETS}
+     frames = []
+     for h in horizons:
+         f = base.copy()
+##### bikecast.features.x_build_frame__mutmut_101
+# bikecast.features.x_build_frame__mutmut_101: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -29,7 +29,7 @@
+             f[f"{p}_same_hour_yday"] = _lookup(series[col], f["station_id"], f["target_ts"] - pd.Timedelta(hours=24))
+             f[f"y_{col}"] = _lookup(series[col], f["station_id"], f["target_ts"])
+         frames.append(f)
+-    out = pd.concat(frames, ignore_index=True)
++    out = pd.concat(frames, ignore_index=None)
+ 
+     tts = out["target_ts"]
+     out["hour"] = tts.dt.hour
+##### bikecast.features.x_build_frame__mutmut_103
+# bikecast.features.x_build_frame__mutmut_103: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -29,7 +29,7 @@
+             f[f"{p}_same_hour_yday"] = _lookup(series[col], f["station_id"], f["target_ts"] - pd.Timedelta(hours=24))
+             f[f"y_{col}"] = _lookup(series[col], f["station_id"], f["target_ts"])
+         frames.append(f)
+-    out = pd.concat(frames, ignore_index=True)
++    out = pd.concat(frames, )
+ 
+     tts = out["target_ts"]
+     out["hour"] = tts.dt.hour
+##### bikecast.features.x_build_frame__mutmut_104
+# bikecast.features.x_build_frame__mutmut_104: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -29,7 +29,7 @@
+             f[f"{p}_same_hour_yday"] = _lookup(series[col], f["station_id"], f["target_ts"] - pd.Timedelta(hours=24))
+             f[f"y_{col}"] = _lookup(series[col], f["station_id"], f["target_ts"])
+         frames.append(f)
+-    out = pd.concat(frames, ignore_index=True)
++    out = pd.concat(frames, ignore_index=False)
+ 
+     tts = out["target_ts"]
+     out["hour"] = tts.dt.hour
+##### bikecast.features.x_build_frame__mutmut_123
+# bikecast.features.x_build_frame__mutmut_123: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -36,7 +36,7 @@
+     out["dow"] = tts.dt.dayofweek
+     out["is_weekend"] = (out["dow"] >= 5).astype(int)
+ 
+-    weather = d[["ts", *WEATHER]].drop_duplicates("ts")
++    weather = d[["ts", *WEATHER]].drop_duplicates(None)
+     if future_weather is not None and len(future_weather):
+         weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates("ts", keep="first")
+     weather = weather.set_index("ts")
+##### bikecast.features.x_build_frame__mutmut_134
+# bikecast.features.x_build_frame__mutmut_134: survived
+--- bikecast/features.py
++++ bikecast/features.py
+@@ -38,7 +38,7 @@
+ 
+     weather = d[["ts", *WEATHER]].drop_duplicates("ts")
+     if future_weather is not None and len(future_weather):
+-        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates("ts", keep="first")
++        weather = pd.concat([weather, future_weather[["ts", *WEATHER]]]).drop_duplicates("ts", )
+     weather = weather.set_index("ts")
+     # для часов без погоды берём тот же час предыдущих суток (инерционный прогноз)
+     for c in WEATHER:
+##### bikecast.dataset.x_load_json__mutmut_7
+# bikecast.dataset.x_load_json__mutmut_7: survived
+--- bikecast/dataset.py
++++ bikecast/dataset.py
+@@ -2,7 +2,7 @@
+     """Читает JSON-файл произвольного размера; ошибки файла превращает в DataFileError."""
+     p = Path(path)
+     try:
+-        with open(p, "r", encoding="utf-8") as f:
++        with open(p, encoding="utf-8") as f:
+             return json.load(f)
+     except FileNotFoundError:
+         raise DataFileError(f"Файл не найден: {p}") from None
+##### bikecast.dataset.x_save_json__mutmut_18
+# bikecast.dataset.x_save_json__mutmut_18: survived
+--- bikecast/dataset.py
++++ bikecast/dataset.py
+@@ -3,7 +3,7 @@
+     p = Path(path)
+     try:
+         p.parent.mkdir(parents=True, exist_ok=True)
+-        with open(p, "w", encoding="utf-8") as f:
++        with open(p, "w", encoding="UTF-8") as f:
+             json.dump(payload, f, ensure_ascii=False, indent=2)
+     except OSError as e:
+         raise DataFileError(f"Не удалось записать файл {p}: {e}") from None
+##### bikecast.dataset.x_save_json__mutmut_21
+# bikecast.dataset.x_save_json__mutmut_21: survived
+--- bikecast/dataset.py
++++ bikecast/dataset.py
+@@ -4,7 +4,7 @@
+     try:
+         p.parent.mkdir(parents=True, exist_ok=True)
+         with open(p, "w", encoding="utf-8") as f:
+-            json.dump(payload, f, ensure_ascii=False, indent=2)
++            json.dump(payload, f, ensure_ascii=None, indent=2)
+     except OSError as e:
+         raise DataFileError(f"Не удалось записать файл {p}: {e}") from None
+     return p
+##### bikecast.dataset.x_demand_frame__mutmut_51
+# bikecast.dataset.x_demand_frame__mutmut_51: survived
+--- bikecast/dataset.py
++++ bikecast/dataset.py
+@@ -12,7 +12,7 @@
+     grid = pd.MultiIndex.from_product([ids, hours], names=["station_id", "ts"])
+     full = df.set_index(["station_id", "ts"]).reindex(grid).reset_index()
+     for t in TARGETS:
+-        full[t] = full[t].fillna(0).astype("float64")
++        full[t] = full[t].fillna(0).astype(None)
+     # погода одна на город: берём среднее по станциям за час и протягиваем пропуски
+     weather = full.groupby("ts")[WEATHER].mean().ffill().bfill()
+     full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", how="left")
+##### bikecast.dataset.x_demand_frame__mutmut_62
+# bikecast.dataset.x_demand_frame__mutmut_62: survived
+--- bikecast/dataset.py
++++ bikecast/dataset.py
+@@ -15,5 +15,5 @@
+         full[t] = full[t].fillna(0).astype("float64")
+     # погода одна на город: берём среднее по станциям за час и протягиваем пропуски
+     weather = full.groupby("ts")[WEATHER].mean().ffill().bfill()
+-    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", how="left")
++    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on=None, how="left")
+     return full.sort_values(["station_id", "ts"]).reset_index(drop=True)
+##### bikecast.dataset.x_demand_frame__mutmut_65
+# bikecast.dataset.x_demand_frame__mutmut_65: survived
+--- bikecast/dataset.py
++++ bikecast/dataset.py
+@@ -15,5 +15,5 @@
+         full[t] = full[t].fillna(0).astype("float64")
+     # погода одна на город: берём среднее по станциям за час и протягиваем пропуски
+     weather = full.groupby("ts")[WEATHER].mean().ffill().bfill()
+-    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", how="left")
++    full = full.drop(columns=WEATHER).merge(weather.reset_index(), how="left")
+     return full.sort_values(["station_id", "ts"]).reset_index(drop=True)
+##### bikecast.dataset.x_demand_frame__mutmut_66
+# bikecast.dataset.x_demand_frame__mutmut_66: survived
+--- bikecast/dataset.py
++++ bikecast/dataset.py
+@@ -15,5 +15,5 @@
+         full[t] = full[t].fillna(0).astype("float64")
+     # погода одна на город: берём среднее по станциям за час и протягиваем пропуски
+     weather = full.groupby("ts")[WEATHER].mean().ffill().bfill()
+-    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", how="left")
++    full = full.drop(columns=WEATHER).merge(weather.reset_index(), on="ts", )
+     return full.sort_values(["station_id", "ts"]).reset_index(drop=True)
+##### bikecast.recommend.x_advise_station__mutmut_41
+# bikecast.recommend.x_advise_station__mutmut_41: survived
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -7,7 +7,7 @@
+     first_short = next((i for i, s in enumerate(stock) if s < 0), None)
+     first_over = next((i for i, s in enumerate(stock) if s > capacity), None)
+ 
+-    if first_short is not None and (first_over is None or first_short <= first_over):
++    if first_short is not None and (first_over is None or first_short < first_over):
+         action, hour = "deliver", first_short + 1
+         amount = math.ceil(-min(stock))
+     elif first_over is not None:
+##### bikecast.recommend.x_advise_all__mutmut_8
+# bikecast.recommend.x_advise_all__mutmut_8: survived
+--- bikecast/recommend.py
++++ bikecast/recommend.py
+@@ -1,6 +1,6 @@
+ def advise_all(stations: list[dict], forecast: dict[str, dict[str, list[float]]]) -> list[Advice]:
+     """Рекомендации по всем станциям; срочные идут первыми."""
+-    order = {"urgent": 0, "planned": 1, None: 2}
++    order = {"urgent": 0, "planned": 1, None: 3}
+     advices = [advise_station(s["station_id"], s["capacity"], s["bikes_available"],
+                               forecast[s["station_id"]]["rentals"], forecast[s["station_id"]]["returns"])
+                for s in stations]
+##### bikecast.cli.xǁConsoleAppǁrun__mutmut_4
+# bikecast.cli.xǁConsoleAppǁrun__mutmut_4: timeout
+--- bikecast/cli.py
++++ bikecast/cli.py
+@@ -3,7 +3,7 @@
+     while running:
+         self.out(MENU)
+         try:
+-            choice = self.inp("Выберите пункт: ").strip()
++            choice = None
+         except EOFError:
+             break
+         running = self.handle(choice)
+##### bikecast.cli.xǁConsoleAppǁrun__mutmut_9
+# bikecast.cli.xǁConsoleAppǁrun__mutmut_9: survived
+--- bikecast/cli.py
++++ bikecast/cli.py
+@@ -5,5 +5,5 @@
+         try:
+             choice = self.inp("Выберите пункт: ").strip()
+         except EOFError:
+-            break
++            return
+         running = self.handle(choice)
+##### bikecast.__main__.x_build_parser__mutmut_40
+# bikecast.__main__.x_build_parser__mutmut_40: survived
+--- bikecast/__main__.py
++++ bikecast/__main__.py
+@@ -2,6 +2,6 @@
+     p = argparse.ArgumentParser(prog="bikecast", description="Прогноз спроса на станциях велопроката")
+     p.add_argument("--input", help="входной JSON-файл; без него запускается меню")
+     p.add_argument("--output", help="файл результата (JSON)")
+-    p.add_argument("--algorithm", choices=[*ALGORITHMS, "both"], default="both",
++    p.add_argument("--algorithm", choices=[*ALGORITHMS, "BOTH"], default="both",
+                    help="алгоритм прогноза (по умолчанию оба)")
+     return p
+##### bikecast.validation.x_is_number__mutmut_9
+# bikecast.validation.x_is_number__mutmut_9: survived
+--- bikecast/validation.py
++++ bikecast/validation.py
+@@ -2,4 +2,4 @@
+     """Целое или вещественное конечное число, но не bool."""
+     if isinstance(value, bool) or not isinstance(value, (int, float)):
+         return False
+-    return value == value and value not in (float("inf"), float("-inf"))
++    return value == value and value not in (float("INF"), float("-inf"))
+##### bikecast.validation.x_is_number__mutmut_12
+# bikecast.validation.x_is_number__mutmut_12: survived
+--- bikecast/validation.py
++++ bikecast/validation.py
+@@ -2,4 +2,4 @@
+     """Целое или вещественное конечное число, но не bool."""
+     if isinstance(value, bool) or not isinstance(value, (int, float)):
+         return False
+-    return value == value and value not in (float("inf"), float("-inf"))
++    return value == value and value not in (float("inf"), float("-INF"))
+##### bikecast.validation.x_validate_dataset__mutmut_102
+# bikecast.validation.x_validate_dataset__mutmut_102: survived
+--- bikecast/validation.py
++++ bikecast/validation.py
+@@ -38,7 +38,7 @@
+ 
+     if not errors:
+         for sid in sorted(station_ids):
+-            if per_station.get(sid, 0) < MIN_HISTORY_HOURS:
++            if per_station.get(sid, 1) < MIN_HISTORY_HOURS:
+                 errors.append((f"observations[station_id={sid}]", "history_too_short"))
+     if errors:
+         raise ValidationError(errors)

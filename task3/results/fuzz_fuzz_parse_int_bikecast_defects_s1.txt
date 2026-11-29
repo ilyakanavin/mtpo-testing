@@ -1,0 +1,42 @@
+/usr/local/bin/python fuzz/fuzz_parse_int.py -seed=1 -max_total_time=60 -print_final_stats=1 -artifact_prefix=/work/logs3/crashes/fuzz_parse_int_bikecast_defects_s1_
+
+
+ === Uncaught Python exception: ===
+ValueError: invalid literal for int() with base 10: '⓿'
+Traceback (most recent call last):
+  File "/work/bikecast/fuzz/fuzz_parse_int.py", line 28, in TestOneInput
+    result = validation.parse_int(text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/bikecast/bikecast_defects/validation.py", line 45, in parse_int
+    return int(text)
+           ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '⓿'
+
+INFO: Instrumenting bikecast_defects
+INFO: Instrumenting bikecast_defects.validation
+INFO: Instrumenting __future__
+INFO: Instrumenting datetime
+INFO: Instrumenting bikecast_defects.errors
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: A corpus is not provided, starting from an empty corpus
+#2	INITED cov: 3 ft: 3 corp: 1/1b exec/s: 0 rss: 51Mb
+#65	NEW    cov: 4 ft: 4 corp: 2/4b lim: 4 exec/s: 0 rss: 51Mb L: 3/3 MS: 3 InsertByte-ChangeByte-InsertByte-
+#171	REDUCE cov: 4 ft: 4 corp: 2/3b lim: 4 exec/s: 0 rss: 51Mb L: 2/2 MS: 1 EraseBytes-
+==11== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 3 CopyPart-ChangeByte-ShuffleBytes-; base unit: cc3978e34c6277088b8c9558a245aa5b896dbf04
+0x32,0xff,0x24,
+2\377$
+artifact_prefix='/work/logs3/crashes/fuzz_parse_int_bikecast_defects_s1_'; Test unit written to /work/logs3/crashes/fuzz_parse_int_bikecast_defects_s1_crash-78577bfc17c0484229327aa564ac53213f3dc27c
+Base64: Mv8k
+stat::number_of_executed_units: 23809
+stat::average_exec_per_sec:     0
+stat::new_units_added:          2
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              53

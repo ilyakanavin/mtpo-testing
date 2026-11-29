@@ -1,0 +1,197 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.16
+Run started:2026-11-26 22:32:07.027128+00:00
+
+Test results:
+>> Issue: [B307:blacklist] Use of possibly insecure function - consider using safer ast.literal_eval.
+   Severity: Medium   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b307-eval
+   Location: bikecast_defects/cli.py:84:16
+83	        # ДЕФЕКТ 3: введённая строка выполняется как код Python
+84	        value = eval(self.inp(f"Горизонт, часов ({HORIZON_MIN}-{HORIZON_MAX}): "))
+85	        if check_int_range(value, HORIZON_MIN, HORIZON_MAX) is not None:
+
+--------------------------------------------------
+>> Issue: [B605:start_process_with_a_shell] Starting a process with a shell, possible injection detected, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b605_start_process_with_a_shell.html
+   Location: bikecast_defects/cli.py:133:8
+132	        # ДЕФЕКТ 7: путь, введённый пользователем, подставляется в команду оболочки
+133	        os.system("open " + str(saved))
+134	
+
+--------------------------------------------------
+>> Issue: [B306:blacklist] Use of insecure and deprecated function (mktemp).
+   Severity: Medium   Confidence: High
+   CWE: CWE-377 (https://cwe.mitre.org/data/definitions/377.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b306-mktemp-q
+   Location: bikecast_defects/dataset.py:41:14
+40	        # другой процесс может создать файл с этим именем
+41	        tmp = tempfile.mktemp(suffix=".json")
+42	        with open(tmp, "w", encoding="utf-8") as f:
+
+--------------------------------------------------
+>> Issue: [B324:hashlib] Use of weak MD5 hash for security. Consider usedforsecurity=False
+   Severity: High   Confidence: High
+   CWE: CWE-327 (https://cwe.mitre.org/data/definitions/327.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html
+   Location: bikecast_defects/dataset.py:53:11
+52	    # ДЕФЕКТ 5: MD5 давно взломан, для контроля целостности он не годится
+53	    return hashlib.md5(Path(path).read_bytes()).hexdigest()
+54	
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'bikecast2026'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: bikecast_defects/service.py:17:14
+16	# ДЕФЕКТ 4: пароль к базе данных записан прямо в коде
+17	DB_PASSWORD = "bikecast2026"
+18	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: fuzz/fuzz_parse_int.py:29:4
+28	    result = validation.parse_int(text)
+29	    assert result is None or isinstance(result, int)
+30	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: fuzz/fuzz_recommend.py:39:4
+38	        return                           # так и задумано: прогнозы разной длины
+39	    assert advice.action in ACTIONS
+40	    assert advice.amount >= 0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: fuzz/fuzz_recommend.py:40:4
+39	    assert advice.action in ACTIONS
+40	    assert advice.amount >= 0
+41	
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: fuzz/run_fuzz.py:7:0
+6	import re
+7	import subprocess
+8	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: fuzz/run_fuzz.py:30:11
+29	    start = time.perf_counter()
+30	    proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
+31	    seconds = time.perf_counter() - start
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: fuzz/run_fuzz.py:45:16
+44	        result["crash_hex"] = data.hex()
+45	        again = subprocess.run([sys.executable, f"fuzz/{target}.py", crash.group(1)], cwd=ROOT,
+46	                               env=dict(env, FUZZ_SHOW="1"), capture_output=True, text=True, errors="replace")
+47	        text = again.stdout + again.stderr
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: tools/loadtest.py:19:0
+18	import resource
+19	import subprocess
+20	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: tools/loadtest.py:99:11
+98	           "--seed", str(seed_for(stations, days))] + (["--keep"] if keep else [])
+99	    proc = subprocess.run(cmd, capture_output=True, text=True)
+100	    if proc.returncode != 0:
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: tools/loadtest.py:109:19
+108	        try:
+109	            return subprocess.run(cmd, shell=True, capture_output=True, text=True).stdout.strip()
+110	        except OSError:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: tools/loadtest.py:175:11
+174	    log("профиль по функциям на наборе 20 станций, 45 суток")
+175	    proc = subprocess.run([sys.executable, __file__, "profile"], capture_output=True, text=True)
+176	    (out / "52_cprofile.txt").write_text(proc.stdout + proc.stderr[-3000:], encoding="utf-8")
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: tools/sonar_export.py:17:13
+16	    try:
+17	        with urllib.request.urlopen(request, timeout=60) as response:
+18	            return json.loads(response.read().decode("utf-8"))
+
+--------------------------------------------------
+>> Issue: [B310:blacklist] Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected.
+   Severity: Medium   Confidence: High
+   CWE: CWE-22 (https://cwe.mitre.org/data/definitions/22.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b310-urllib-urlopen
+   Location: tools/sonar_export.py:26:24
+25	    request = urllib.request.Request(f"{HOST}/api/server/version", headers={"Authorization": AUTH})
+26	    result["version"] = urllib.request.urlopen(request, timeout=30).read().decode()
+27	except Exception as e:            # версия - справочная строка, без неё можно обойтись
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 2047
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 10
+		Medium: 4
+		High: 3
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 16
+Files skipped (0):

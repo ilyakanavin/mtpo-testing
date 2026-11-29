@@ -1,0 +1,954 @@
+{
+  "city": "Демонстрационный город",
+  "last_observation": "2026-06-21T23:00",
+  "horizon_hours": 24,
+  "algorithms": {
+    "lightgbm": {
+      "metrics": {
+        "rentals": {
+          "mae": 1.2034,
+          "rmse": 1.6626,
+          "naive_mae": 1.6806,
+          "improvement_pct": 28.39
+        },
+        "returns": {
+          "mae": 1.0215,
+          "rmse": 1.5309,
+          "naive_mae": 1.9028,
+          "improvement_pct": 46.32
+        }
+      },
+      "train_seconds": 5.995,
+      "forecast": [
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T00:00",
+          "rentals": 0.5,
+          "returns": 0.17
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T01:00",
+          "rentals": 0.65,
+          "returns": 0.22
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T02:00",
+          "rentals": 1.07,
+          "returns": 0.36
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T03:00",
+          "rentals": 0.47,
+          "returns": 0.33
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T04:00",
+          "rentals": 0.68,
+          "returns": 0.46
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T05:00",
+          "rentals": 0.99,
+          "returns": 0.85
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T06:00",
+          "rentals": 2.5,
+          "returns": 1.41
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T07:00",
+          "rentals": 3.2,
+          "returns": 2.54
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T08:00",
+          "rentals": 5.78,
+          "returns": 3.6
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T09:00",
+          "rentals": 5.56,
+          "returns": 4.73
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T10:00",
+          "rentals": 3.14,
+          "returns": 1.12
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T11:00",
+          "rentals": 2.69,
+          "returns": 1.36
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T12:00",
+          "rentals": 1.88,
+          "returns": 0.93
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T13:00",
+          "rentals": 1.97,
+          "returns": 1.12
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T14:00",
+          "rentals": 0.2,
+          "returns": 0.4
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T15:00",
+          "rentals": 2.09,
+          "returns": 2.6
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T16:00",
+          "rentals": 2.4,
+          "returns": 4.59
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T17:00",
+          "rentals": 6.69,
+          "returns": 6.89
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T18:00",
+          "rentals": 5.35,
+          "returns": 9.5
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T19:00",
+          "rentals": 4.91,
+          "returns": 4.8
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T20:00",
+          "rentals": 2.91,
+          "returns": 3.96
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T21:00",
+          "rentals": 1.31,
+          "returns": 1.68
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T22:00",
+          "rentals": 1.19,
+          "returns": 0.57
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T23:00",
+          "rentals": 0.38,
+          "returns": 0.73
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T00:00",
+          "rentals": 0.34,
+          "returns": 0.16
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T01:00",
+          "rentals": 0.7,
+          "returns": 0.51
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T02:00",
+          "rentals": 0.55,
+          "returns": 0.33
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T03:00",
+          "rentals": 0.48,
+          "returns": 0.35
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T04:00",
+          "rentals": 0.93,
+          "returns": 0.37
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T05:00",
+          "rentals": 1.6,
+          "returns": 0.98
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T06:00",
+          "rentals": 4.18,
+          "returns": 2.21
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T07:00",
+          "rentals": 3.33,
+          "returns": 3.46
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T08:00",
+          "rentals": 5.95,
+          "returns": 4.52
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T09:00",
+          "rentals": 3.9,
+          "returns": 5.31
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T10:00",
+          "rentals": 3.36,
+          "returns": 1.35
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T11:00",
+          "rentals": 3.16,
+          "returns": 1.34
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T12:00",
+          "rentals": 2.01,
+          "returns": 1.0
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T13:00",
+          "rentals": 1.83,
+          "returns": 1.13
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T14:00",
+          "rentals": 0.16,
+          "returns": 0.56
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T15:00",
+          "rentals": 2.06,
+          "returns": 4.36
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T16:00",
+          "rentals": 2.33,
+          "returns": 4.68
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T17:00",
+          "rentals": 6.13,
+          "returns": 7.26
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T18:00",
+          "rentals": 6.02,
+          "returns": 7.91
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T19:00",
+          "rentals": 4.71,
+          "returns": 6.43
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T20:00",
+          "rentals": 2.26,
+          "returns": 3.84
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T21:00",
+          "rentals": 1.34,
+          "returns": 1.71
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T22:00",
+          "rentals": 1.33,
+          "returns": 0.58
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T23:00",
+          "rentals": 0.25,
+          "returns": 0.68
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T00:00",
+          "rentals": 0.18,
+          "returns": 0.11
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T01:00",
+          "rentals": 0.16,
+          "returns": 0.14
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T02:00",
+          "rentals": 0.33,
+          "returns": 0.2
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T03:00",
+          "rentals": 0.16,
+          "returns": 0.21
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T04:00",
+          "rentals": 0.32,
+          "returns": 0.23
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T05:00",
+          "rentals": 0.42,
+          "returns": 0.55
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T06:00",
+          "rentals": 1.37,
+          "returns": 1.08
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T07:00",
+          "rentals": 1.46,
+          "returns": 2.73
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T08:00",
+          "rentals": 2.48,
+          "returns": 3.07
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T09:00",
+          "rentals": 2.67,
+          "returns": 2.14
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T10:00",
+          "rentals": 1.9,
+          "returns": 0.75
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T11:00",
+          "rentals": 1.6,
+          "returns": 0.8
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T12:00",
+          "rentals": 0.88,
+          "returns": 0.68
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T13:00",
+          "rentals": 0.92,
+          "returns": 0.76
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T14:00",
+          "rentals": 0.21,
+          "returns": 0.34
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T15:00",
+          "rentals": 1.81,
+          "returns": 0.93
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T16:00",
+          "rentals": 2.56,
+          "returns": 1.33
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T17:00",
+          "rentals": 3.61,
+          "returns": 2.88
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T18:00",
+          "rentals": 3.86,
+          "returns": 3.6
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T19:00",
+          "rentals": 4.08,
+          "returns": 3.32
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T20:00",
+          "rentals": 1.39,
+          "returns": 1.26
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T21:00",
+          "rentals": 0.78,
+          "returns": 0.56
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T22:00",
+          "rentals": 0.37,
+          "returns": 0.21
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T23:00",
+          "rentals": 0.21,
+          "returns": 0.24
+        }
+      ]
+    },
+    "catboost": {
+      "metrics": {
+        "rentals": {
+          "mae": 1.1325,
+          "rmse": 1.6083,
+          "naive_mae": 1.6806,
+          "improvement_pct": 32.61
+        },
+        "returns": {
+          "mae": 1.0274,
+          "rmse": 1.5516,
+          "naive_mae": 1.9028,
+          "improvement_pct": 46.0
+        }
+      },
+      "train_seconds": 2.748,
+      "forecast": [
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T00:00",
+          "rentals": 0.67,
+          "returns": 0.42
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T01:00",
+          "rentals": 0.6,
+          "returns": 0.33
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T02:00",
+          "rentals": 0.78,
+          "returns": 0.26
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T03:00",
+          "rentals": 0.5,
+          "returns": 0.32
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T04:00",
+          "rentals": 0.87,
+          "returns": 0.56
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T05:00",
+          "rentals": 1.05,
+          "returns": 0.98
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T06:00",
+          "rentals": 2.37,
+          "returns": 1.88
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T07:00",
+          "rentals": 4.33,
+          "returns": 2.66
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T08:00",
+          "rentals": 6.05,
+          "returns": 3.53
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T09:00",
+          "rentals": 4.78,
+          "returns": 4.8
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T10:00",
+          "rentals": 2.23,
+          "returns": 1.34
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T11:00",
+          "rentals": 2.2,
+          "returns": 0.76
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T12:00",
+          "rentals": 1.97,
+          "returns": 0.83
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T13:00",
+          "rentals": 0.84,
+          "returns": 0.9
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T14:00",
+          "rentals": 0.38,
+          "returns": 0.37
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T15:00",
+          "rentals": 2.77,
+          "returns": 2.16
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T16:00",
+          "rentals": 2.91,
+          "returns": 3.29
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T17:00",
+          "rentals": 5.97,
+          "returns": 7.01
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T18:00",
+          "rentals": 4.9,
+          "returns": 5.38
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T19:00",
+          "rentals": 5.14,
+          "returns": 6.74
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T20:00",
+          "rentals": 2.7,
+          "returns": 3.06
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T21:00",
+          "rentals": 1.27,
+          "returns": 1.82
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T22:00",
+          "rentals": 0.88,
+          "returns": 0.7
+        },
+        {
+          "station_id": "S001",
+          "ts": "2026-06-22T23:00",
+          "rentals": 0.15,
+          "returns": 0.09
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T00:00",
+          "rentals": 0.31,
+          "returns": 0.3
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T01:00",
+          "rentals": 0.48,
+          "returns": 0.52
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T02:00",
+          "rentals": 0.32,
+          "returns": 0.35
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T03:00",
+          "rentals": 0.63,
+          "returns": 0.32
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T04:00",
+          "rentals": 0.9,
+          "returns": 0.46
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T05:00",
+          "rentals": 1.41,
+          "returns": 0.93
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T06:00",
+          "rentals": 4.03,
+          "returns": 2.79
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T07:00",
+          "rentals": 3.66,
+          "returns": 2.35
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T08:00",
+          "rentals": 5.48,
+          "returns": 3.89
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T09:00",
+          "rentals": 6.4,
+          "returns": 4.89
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T10:00",
+          "rentals": 2.87,
+          "returns": 1.93
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T11:00",
+          "rentals": 2.35,
+          "returns": 0.82
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T12:00",
+          "rentals": 2.11,
+          "returns": 0.28
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T13:00",
+          "rentals": 1.16,
+          "returns": 1.11
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T14:00",
+          "rentals": 0.35,
+          "returns": 0.53
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T15:00",
+          "rentals": 1.76,
+          "returns": 3.04
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T16:00",
+          "rentals": 2.78,
+          "returns": 3.57
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T17:00",
+          "rentals": 4.66,
+          "returns": 5.32
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T18:00",
+          "rentals": 5.92,
+          "returns": 8.82
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T19:00",
+          "rentals": 5.68,
+          "returns": 6.66
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T20:00",
+          "rentals": 2.03,
+          "returns": 2.79
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T21:00",
+          "rentals": 1.28,
+          "returns": 2.1
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T22:00",
+          "rentals": 0.99,
+          "returns": 0.66
+        },
+        {
+          "station_id": "S002",
+          "ts": "2026-06-22T23:00",
+          "rentals": 0.54,
+          "returns": 0.6
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T00:00",
+          "rentals": 0.15,
+          "returns": 0.27
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T01:00",
+          "rentals": 0.16,
+          "returns": 0.26
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T02:00",
+          "rentals": 0.2,
+          "returns": 0.26
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T03:00",
+          "rentals": 0.12,
+          "returns": 0.27
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T04:00",
+          "rentals": 0.26,
+          "returns": 0.32
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T05:00",
+          "rentals": 0.32,
+          "returns": 0.7
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T06:00",
+          "rentals": 0.72,
+          "returns": 1.42
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T07:00",
+          "rentals": 1.58,
+          "returns": 2.22
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T08:00",
+          "rentals": 2.54,
+          "returns": 3.1
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T09:00",
+          "rentals": 2.09,
+          "returns": 2.49
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T10:00",
+          "rentals": 1.29,
+          "returns": 0.7
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T11:00",
+          "rentals": 1.09,
+          "returns": 0.87
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T12:00",
+          "rentals": 0.5,
+          "returns": 0.56
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T13:00",
+          "rentals": 0.21,
+          "returns": 0.37
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T14:00",
+          "rentals": 0.15,
+          "returns": 0.15
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T15:00",
+          "rentals": 0.65,
+          "returns": 0.46
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T16:00",
+          "rentals": 2.37,
+          "returns": 1.29
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T17:00",
+          "rentals": 3.6,
+          "returns": 4.06
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T18:00",
+          "rentals": 3.87,
+          "returns": 3.57
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T19:00",
+          "rentals": 3.02,
+          "returns": 3.26
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T20:00",
+          "rentals": 1.77,
+          "returns": 1.32
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T21:00",
+          "rentals": 0.83,
+          "returns": 0.81
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T22:00",
+          "rentals": 0.6,
+          "returns": 0.3
+        },
+        {
+          "station_id": "S003",
+          "ts": "2026-06-22T23:00",
+          "rentals": 0.37,
+          "returns": 0.25
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "algorithms": [
+      "lightgbm",
+      "catboost"
+    ],
+    "points": 72,
+    "rentals": {
+      "mean_abs": 0.3798,
+      "max_abs": 2.5008,
+      "relative": 0.186
+    },
+    "returns": {
+      "mean_abs": 0.406,
+      "max_abs": 4.1272,
+      "relative": 0.2098
+    },
+    "agree": true
+  },
+  "recommendation_basis": "lightgbm",
+  "recommendations": [
+    {
+      "station_id": "S001",
+      "action": "deliver",
+      "priority": "planned",
+      "hours_to_event": 9,
+      "amount": 7,
+      "message": "Станция S001: планово довезти велосипеды — 7 шт., событие через 9 ч"
+    },
+    {
+      "station_id": "S002",
+      "action": "deliver",
+      "priority": "planned",
+      "hours_to_event": 12,
+      "amount": 4,
+      "message": "Станция S002: планово довезти велосипеды — 4 шт., событие через 12 ч"
+    },
+    {
+      "station_id": "S003",
+      "action": "watch",
+      "priority": null,
+      "hours_to_event": null,
+      "amount": 0,
+      "message": "Станция S003: наблюдать (запас от 3 до 10 из 24)"
+    }
+  ]
+}

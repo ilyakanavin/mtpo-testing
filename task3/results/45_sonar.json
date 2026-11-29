@@ -1,0 +1,1087 @@
+{
+ "version": "26.11.0.134175",
+ "issues": {
+  "total": 8,
+  "p": 1,
+  "ps": 500,
+  "paging": {
+   "pageIndex": 1,
+   "pageSize": 500,
+   "total": 8
+  },
+  "effortTotal": 98,
+  "issues": [
+   {
+    "key": "8d8f1542-9f01-42e4-a1f0-b19412dc40ba",
+    "rule": "python:S1764",
+    "severity": "MAJOR",
+    "component": "bikecast:bikecast/service.py",
+    "project": "bikecast",
+    "line": 44,
+    "hash": "4bfa3ac74b4a39ae485fa39cad7dc4a9",
+    "textRange": {
+     "startLine": 44,
+     "endLine": 44,
+     "startOffset": 28,
+     "endOffset": 33
+    },
+    "flows": [
+     {
+      "locations": [
+       {
+        "component": "bikecast:bikecast/service.py",
+        "textRange": {
+         "startLine": 44,
+         "endLine": 44,
+         "startOffset": 19,
+         "endOffset": 24
+        },
+        "msgFormattings": []
+       }
+      ]
+     }
+    ],
+    "status": "OPEN",
+    "message": "Correct one of the identical sub-expressions on both sides of operator \"!=\".",
+    "effort": "2min",
+    "debt": "2min",
+    "author": "",
+    "tags": [
+     "suspicious"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "BUG",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "LOGICAL",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "RELIABILITY",
+      "severity": "MEDIUM"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   },
+   {
+    "key": "da2b8197-70df-46ce-b520-6707452b410e",
+    "rule": "python:S1764",
+    "severity": "MAJOR",
+    "component": "bikecast:bikecast/validation.py",
+    "project": "bikecast",
+    "line": 33,
+    "hash": "bd72fd696bee444b6a88fa01c83a6864",
+    "textRange": {
+     "startLine": 33,
+     "endLine": 33,
+     "startOffset": 20,
+     "endOffset": 25
+    },
+    "flows": [
+     {
+      "locations": [
+       {
+        "component": "bikecast:bikecast/validation.py",
+        "textRange": {
+         "startLine": 33,
+         "endLine": 33,
+         "startOffset": 11,
+         "endOffset": 16
+        },
+        "msgFormattings": []
+       }
+      ]
+     }
+    ],
+    "status": "OPEN",
+    "message": "Correct one of the identical sub-expressions on both sides of operator \"==\".",
+    "effort": "2min",
+    "debt": "2min",
+    "author": "",
+    "tags": [
+     "suspicious"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "BUG",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "LOGICAL",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "RELIABILITY",
+      "severity": "MEDIUM"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   },
+   {
+    "key": "acbf22bd-1cb0-43ec-9d23-31ae00e6fd85",
+    "rule": "python:S5445",
+    "severity": "CRITICAL",
+    "component": "bikecast:bikecast_defects/dataset.py",
+    "project": "bikecast",
+    "line": 41,
+    "hash": "f37dd3c96e8911cd54789b3b329fee2d",
+    "textRange": {
+     "startLine": 41,
+     "endLine": 41,
+     "startOffset": 14,
+     "endOffset": 29
+    },
+    "flows": [],
+    "status": "OPEN",
+    "message": "'tempfile.mktemp' is insecure. Use 'tempfile.TemporaryFile' instead",
+    "effort": "10min",
+    "debt": "10min",
+    "author": "",
+    "tags": [
+     "cwe"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "VULNERABILITY",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "COMPLETE",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "SECURITY",
+      "severity": "HIGH"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   },
+   {
+    "key": "5d968693-e271-4db8-9efc-d5a5b461e419",
+    "rule": "python:S4790",
+    "severity": "CRITICAL",
+    "component": "bikecast:bikecast_defects/dataset.py",
+    "project": "bikecast",
+    "line": 53,
+    "hash": "4dca635035425f3be6bd7544ebb96abc",
+    "textRange": {
+     "startLine": 53,
+     "endLine": 53,
+     "startOffset": 19,
+     "endOffset": 22
+    },
+    "flows": [],
+    "status": "OPEN",
+    "message": "Make sure that hashing data is safe here.",
+    "effort": "30min",
+    "debt": "30min",
+    "author": "",
+    "tags": [
+     "cwe",
+     "cryptography",
+     "former-hotspot"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "VULNERABILITY",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "TRUSTWORTHY",
+    "cleanCodeAttributeCategory": "RESPONSIBLE",
+    "impacts": [
+     {
+      "softwareQuality": "SECURITY",
+      "severity": "HIGH"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   },
+   {
+    "key": "d4e06623-39f7-4362-9b6d-a31f5c05e035",
+    "rule": "python:S2068",
+    "severity": "MAJOR",
+    "component": "bikecast:bikecast_defects/service.py",
+    "project": "bikecast",
+    "line": 17,
+    "hash": "bc19312806aaf152f3b14edd942d9453",
+    "textRange": {
+     "startLine": 17,
+     "endLine": 17,
+     "startOffset": 0,
+     "endOffset": 28
+    },
+    "flows": [],
+    "status": "OPEN",
+    "message": "\"password\" detected here, review this potentially hard-coded credential.",
+    "effort": "30min",
+    "debt": "30min",
+    "author": "",
+    "tags": [
+     "cwe",
+     "secret",
+     "former-hotspot"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "VULNERABILITY",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "TRUSTWORTHY",
+    "cleanCodeAttributeCategory": "RESPONSIBLE",
+    "impacts": [
+     {
+      "softwareQuality": "SECURITY",
+      "severity": "MEDIUM"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   },
+   {
+    "key": "cace9be5-aa8a-4703-8f00-4f422d31bd28",
+    "rule": "python:S1764",
+    "severity": "MAJOR",
+    "component": "bikecast:bikecast_defects/service.py",
+    "project": "bikecast",
+    "line": 53,
+    "hash": "4bfa3ac74b4a39ae485fa39cad7dc4a9",
+    "textRange": {
+     "startLine": 53,
+     "endLine": 53,
+     "startOffset": 28,
+     "endOffset": 33
+    },
+    "flows": [
+     {
+      "locations": [
+       {
+        "component": "bikecast:bikecast_defects/service.py",
+        "textRange": {
+         "startLine": 53,
+         "endLine": 53,
+         "startOffset": 19,
+         "endOffset": 24
+        },
+        "msgFormattings": []
+       }
+      ]
+     }
+    ],
+    "status": "OPEN",
+    "message": "Correct one of the identical sub-expressions on both sides of operator \"!=\".",
+    "effort": "2min",
+    "debt": "2min",
+    "author": "",
+    "tags": [
+     "suspicious"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "BUG",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "LOGICAL",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "RELIABILITY",
+      "severity": "MEDIUM"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   },
+   {
+    "key": "337e1e83-add7-4c24-b8f0-979cebca606d",
+    "rule": "python:S1764",
+    "severity": "MAJOR",
+    "component": "bikecast:bikecast_defects/validation.py",
+    "project": "bikecast",
+    "line": 33,
+    "hash": "bd72fd696bee444b6a88fa01c83a6864",
+    "textRange": {
+     "startLine": 33,
+     "endLine": 33,
+     "startOffset": 20,
+     "endOffset": 25
+    },
+    "flows": [
+     {
+      "locations": [
+       {
+        "component": "bikecast:bikecast_defects/validation.py",
+        "textRange": {
+         "startLine": 33,
+         "endLine": 33,
+         "startOffset": 11,
+         "endOffset": 16
+        },
+        "msgFormattings": []
+       }
+      ]
+     }
+    ],
+    "status": "OPEN",
+    "message": "Correct one of the identical sub-expressions on both sides of operator \"==\".",
+    "effort": "2min",
+    "debt": "2min",
+    "author": "",
+    "tags": [
+     "suspicious"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "BUG",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "LOGICAL",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "RELIABILITY",
+      "severity": "MEDIUM"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   },
+   {
+    "key": "087e95c0-a5b9-4463-b6bd-90a8be1feab7",
+    "rule": "python:S8786",
+    "severity": "MAJOR",
+    "component": "bikecast:fuzz/run_fuzz.py",
+    "project": "bikecast",
+    "line": 40,
+    "hash": "c77518d3c23fe7c5c4e1776367fe9820",
+    "textRange": {
+     "startLine": 40,
+     "endLine": 40,
+     "startOffset": 25,
+     "endOffset": 57
+    },
+    "flows": [],
+    "status": "OPEN",
+    "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "effort": "20min",
+    "debt": "20min",
+    "author": "",
+    "tags": [
+     "regex",
+     "performance"
+    ],
+    "transitions": [
+     "accept",
+     "falsepositive",
+     "confirm",
+     "resolve",
+     "wontfix"
+    ],
+    "actions": [
+     "set_type",
+     "set_tags",
+     "comment",
+     "set_severity",
+     "assign"
+    ],
+    "comments": [],
+    "creationDate": "2026-11-26T22:32:38+0000",
+    "updateDate": "2026-11-26T22:32:38+0000",
+    "type": "CODE_SMELL",
+    "scope": "MAIN",
+    "quickFixAvailable": false,
+    "messageFormattings": [],
+    "codeVariants": [],
+    "cleanCodeAttribute": "EFFICIENT",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "RELIABILITY",
+      "severity": "MEDIUM"
+     }
+    ],
+    "issueStatus": "OPEN",
+    "prioritizedRule": false,
+    "fromSonarQubeUpdate": false,
+    "internalTags": [],
+    "linkedTicketStatus": "NOT_LINKED"
+   }
+  ],
+  "components": [
+   {
+    "key": "bikecast:fuzz/run_fuzz.py",
+    "enabled": true,
+    "qualifier": "FIL",
+    "name": "run_fuzz.py",
+    "longName": "fuzz/run_fuzz.py",
+    "path": "fuzz/run_fuzz.py"
+   },
+   {
+    "key": "bikecast:bikecast_defects/service.py",
+    "enabled": true,
+    "qualifier": "FIL",
+    "name": "service.py",
+    "longName": "bikecast_defects/service.py",
+    "path": "bikecast_defects/service.py"
+   },
+   {
+    "key": "bikecast:bikecast/validation.py",
+    "enabled": true,
+    "qualifier": "FIL",
+    "name": "validation.py",
+    "longName": "bikecast/validation.py",
+    "path": "bikecast/validation.py"
+   },
+   {
+    "key": "bikecast",
+    "enabled": true,
+    "qualifier": "TRK",
+    "name": "bikecast",
+    "longName": "bikecast"
+   },
+   {
+    "key": "bikecast:bikecast_defects/validation.py",
+    "enabled": true,
+    "qualifier": "FIL",
+    "name": "validation.py",
+    "longName": "bikecast_defects/validation.py",
+    "path": "bikecast_defects/validation.py"
+   },
+   {
+    "key": "bikecast:bikecast_defects/dataset.py",
+    "enabled": true,
+    "qualifier": "FIL",
+    "name": "dataset.py",
+    "longName": "bikecast_defects/dataset.py",
+    "path": "bikecast_defects/dataset.py"
+   },
+   {
+    "key": "bikecast:bikecast/service.py",
+    "enabled": true,
+    "qualifier": "FIL",
+    "name": "service.py",
+    "longName": "bikecast/service.py",
+    "path": "bikecast/service.py"
+   }
+  ],
+  "rules": [
+   {
+    "key": "python:S1764",
+    "name": "Identical expressions should not be used on both sides of a binary operator",
+    "lang": "py",
+    "status": "READY",
+    "langName": "Python"
+   },
+   {
+    "key": "python:S4790",
+    "name": "Weak hashing algorithms should not be used",
+    "lang": "py",
+    "status": "READY",
+    "langName": "Python"
+   },
+   {
+    "key": "python:S2068",
+    "name": "Credentials should not be hard-coded",
+    "lang": "py",
+    "status": "READY",
+    "langName": "Python"
+   },
+   {
+    "key": "python:S5445",
+    "name": "Insecure temporary file creation methods should not be used",
+    "lang": "py",
+    "status": "READY",
+    "langName": "Python"
+   },
+   {
+    "key": "python:S8786",
+    "name": "Regular expressions should not cause non-linear backtracking",
+    "lang": "py",
+    "status": "READY",
+    "langName": "Python"
+   }
+  ],
+  "users": [
+   {
+    "login": "admin",
+    "name": "Administrator",
+    "active": true
+   }
+  ],
+  "languages": [
+   {
+    "key": "py",
+    "name": "Python"
+   },
+   {
+    "key": "ipynb",
+    "name": "IPython Notebooks"
+   },
+   {
+    "key": "go",
+    "name": "Go"
+   },
+   {
+    "key": "kotlin",
+    "name": "Kotlin"
+   },
+   {
+    "key": "terraform",
+    "name": "Terraform"
+   },
+   {
+    "key": "cloudformation",
+    "name": "CloudFormation"
+   },
+   {
+    "key": "kubernetes",
+    "name": "Kubernetes"
+   },
+   {
+    "key": "docker",
+    "name": "Docker"
+   },
+   {
+    "key": "azureresourcemanager",
+    "name": "Azure Resource Manager"
+   },
+   {
+    "key": "yaml",
+    "name": "YAML"
+   },
+   {
+    "key": "json",
+    "name": "JSON"
+   },
+   {
+    "key": "js",
+    "name": "JavaScript"
+   },
+   {
+    "key": "ts",
+    "name": "TypeScript"
+   },
+   {
+    "key": "css",
+    "name": "CSS"
+   },
+   {
+    "key": "cs",
+    "name": "C#"
+   },
+   {
+    "key": "java",
+    "name": "Java"
+   },
+   {
+    "key": "web",
+    "name": "HTML"
+   },
+   {
+    "key": "jsp",
+    "name": "JSP"
+   },
+   {
+    "key": "xml",
+    "name": "XML"
+   },
+   {
+    "key": "flex",
+    "name": "Flex"
+   },
+   {
+    "key": "php",
+    "name": "PHP"
+   },
+   {
+    "key": "text",
+    "name": "Text"
+   },
+   {
+    "key": "secrets",
+    "name": "Secrets"
+   },
+   {
+    "key": "vbnet",
+    "name": "VB.NET"
+   }
+  ],
+  "facets": []
+ },
+ "hotspots": {
+  "paging": {
+   "pageIndex": 1,
+   "pageSize": 500,
+   "total": 0
+  },
+  "hotspots": [],
+  "components": []
+ },
+ "hotspot_details": {},
+ "rules": {
+  "python:S1764": {
+   "rule": {
+    "key": "python:S1764",
+    "repo": "python",
+    "name": "Identical expressions should not be used on both sides of a binary operator",
+    "createdAt": "2026-11-26T22:32:18+0000",
+    "severity": "MAJOR",
+    "status": "READY",
+    "isTemplate": false,
+    "tags": [],
+    "sysTags": [
+     "suspicious"
+    ],
+    "lang": "py",
+    "langName": "Python",
+    "params": [],
+    "defaultDebtRemFnType": "CONSTANT_ISSUE",
+    "debtRemFnType": "CONSTANT_ISSUE",
+    "type": "BUG",
+    "defaultRemFnType": "CONSTANT_ISSUE",
+    "defaultRemFnBaseEffort": "2min",
+    "remFnType": "CONSTANT_ISSUE",
+    "remFnBaseEffort": "2min",
+    "remFnOverloaded": false,
+    "scope": "ALL",
+    "isExternal": false,
+    "descriptionSections": [
+     {
+      "key": "resources",
+      "content": "<h3>Related rules</h3>\n<ul>\n  <li><a href='/coding_rules#rule_key=python%3AS1656'>S1656</a> - Implements a check on <code>=</code>.</li>\n</ul>"
+     },
+     {
+      "key": "root_cause",
+      "content": "<p>Using the same value on either side of a binary operator is almost always a mistake. In the case of logical operators, it is either a copy/paste\nerror and therefore a bug, or it is simply wasted code, and should be simplified. In the case of bitwise operators and most binary mathematical\noperators, having the same value on both sides of an operator yields predictable results, and should be simplified.</p>\n<p>Note that this rule will raise issues on <code>a == a</code> and <code>a != a</code> expressions which are sometime used to detect <code>NaN</code>\nvalues. It is recommended to use instead <a href=\"https://docs.python.org/3/library/math.html#math.isnan\"><code>math.isnan</code></a> or an equivalent\nfunction. This will improve code readability.</p>\n<h3>Noncompliant code example</h3>\n<pre>\nif a == a: # Noncompliant\n    work()\n\nif  a != a: # Noncompliant\n    work()\n\nif  a == b and a == b: # Noncompliant\n    work()\n\nif a == b or a == b: # Noncompliant\n    work()\n\nj = 5 / 5 # Noncompliant\nk = 5 - 5 # Noncompliant\n</pre>\n<h3>Exceptions</h3>\n<p>The following are ignored:</p>\n<ul>\n  <li>The expression <code>1 &lt;&lt; 1</code></li>\n</ul>"
+     }
+    ],
+    "educationPrinciples": [],
+    "updatedAt": "2026-11-26T22:32:18+0000",
+    "cleanCodeAttribute": "LOGICAL",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "RELIABILITY",
+      "severity": "MEDIUM"
+     }
+    ]
+   },
+   "actives": []
+  },
+  "python:S2068": {
+   "rule": {
+    "key": "python:S2068",
+    "repo": "python",
+    "name": "Credentials should not be hard-coded",
+    "createdAt": "2026-11-26T22:32:18+0000",
+    "severity": "MAJOR",
+    "status": "READY",
+    "isTemplate": false,
+    "tags": [],
+    "sysTags": [
+     "cwe",
+     "secret",
+     "former-hotspot"
+    ],
+    "lang": "py",
+    "langName": "Python",
+    "params": [
+     {
+      "key": "credentialWords",
+      "htmlDesc": "Comma separated list of words identifying potential credentials",
+      "defaultValue": "password,passwd,pwd,passphrase",
+      "type": "STRING"
+     }
+    ],
+    "defaultDebtRemFnType": "CONSTANT_ISSUE",
+    "debtRemFnType": "CONSTANT_ISSUE",
+    "type": "VULNERABILITY",
+    "defaultRemFnType": "CONSTANT_ISSUE",
+    "defaultRemFnBaseEffort": "30min",
+    "remFnType": "CONSTANT_ISSUE",
+    "remFnBaseEffort": "30min",
+    "remFnOverloaded": false,
+    "scope": "MAIN",
+    "isExternal": false,
+    "descriptionSections": [
+     {
+      "key": "resources",
+      "content": "<ul>\n  <li>OWASP - <a href=\"https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/\">Top 10 2021 Category A7 - Identification and\n  Authentication Failures</a></li>\n  <li>OWASP - <a href=\"https://github.com/OWASP/Top10/blob/master/2017/en/0xa2-broken-authentication.md\">Top 10 2017 Category A2 - Broken\n  Authentication</a></li>\n  <li>CWE - <a href=\"https://cwe.mitre.org/data/definitions/798\">CWE-798 - Use of Hard-coded Credentials</a></li>\n  <li>CWE - <a href=\"https://cwe.mitre.org/data/definitions/259\">CWE-259 - Use of Hard-coded Password</a></li>\n  <li>Derived from FindSecBugs rule <a href=\"https://h3xstream.github.io/find-sec-bugs/bugs.htm#HARD_CODE_PASSWORD\">Hard Coded Password</a></li>\n</ul>"
+     },
+     {
+      "key": "root_cause",
+      "content": "<p>Hard-coding credentials in source code or binaries makes it easy for attackers to extract sensitive information, especially in distributed or\nopen-source applications. This practice exposes your application to significant security risks.</p>\n<p>This rule flags instances of hard-coded credentials used in database and LDAP connections. It looks for hard-coded credentials in connection\nstrings, and for variable names that match any of the patterns from the provided list.</p>\n<p>In the past, it has led to the following vulnerabilities:</p>\n<ul>\n  <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2019-13466\">CVE-2019-13466</a></li>\n  <li><a href=\"https://www.cve.org/CVERecord?id=CVE-2018-15389\">CVE-2018-15389</a></li>\n</ul>"
+     },
+     {
+      "key": "how_to_fix",
+      "content": "<p>Credentials should be stored in a configuration file that is not committed to the code repository, in a database, or managed by your cloud\nprovider’s secrets management service. If a password is exposed in the source code, it must be changed immediately.</p>\n<h3>Code Examples</h3>\n<h4>Noncompliant code example</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"noncompliant\">\nusername = 'admin'\npassword = 'admin' # Noncompliant\nusernamePassword = 'user=admin&amp;password=admin' # Noncompliant\n</pre>\n<h4>Compliant solution</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"compliant\">\nimport os\n\nusername = os.getenv(\"username\") # Compliant\npassword = os.getenv(\"password\") # Compliant\nusernamePassword = 'user=%s&amp;password=%s' % (username, password) # Compliant\n</pre>"
+     }
+    ],
+    "educationPrinciples": [],
+    "updatedAt": "2026-11-26T22:32:18+0000",
+    "cleanCodeAttribute": "TRUSTWORTHY",
+    "cleanCodeAttributeCategory": "RESPONSIBLE",
+    "impacts": [
+     {
+      "softwareQuality": "SECURITY",
+      "severity": "MEDIUM"
+     }
+    ]
+   },
+   "actives": []
+  },
+  "python:S4790": {
+   "rule": {
+    "key": "python:S4790",
+    "repo": "python",
+    "name": "Weak hashing algorithms should not be used",
+    "createdAt": "2026-11-26T22:32:18+0000",
+    "severity": "CRITICAL",
+    "status": "READY",
+    "isTemplate": false,
+    "tags": [],
+    "sysTags": [
+     "cwe",
+     "cryptography",
+     "former-hotspot"
+    ],
+    "lang": "py",
+    "langName": "Python",
+    "params": [],
+    "defaultDebtRemFnType": "CONSTANT_ISSUE",
+    "debtRemFnType": "CONSTANT_ISSUE",
+    "type": "VULNERABILITY",
+    "defaultRemFnType": "CONSTANT_ISSUE",
+    "defaultRemFnBaseEffort": "30min",
+    "remFnType": "CONSTANT_ISSUE",
+    "remFnBaseEffort": "30min",
+    "remFnOverloaded": false,
+    "scope": "MAIN",
+    "isExternal": false,
+    "descriptionSections": [
+     {
+      "key": "introduction",
+      "content": "<p>Using a weak hashing algorithm to protect sensitive data can compromise the security guarantees the hash is meant to provide.</p>"
+     },
+     {
+      "key": "how_to_fix",
+      "content": "<p>To hash passwords or other sensitive data, use a slow, memory-hard algorithm specifically designed for that purpose. In order of preference:\n<code>Argon2</code>, <code>scrypt</code>, <code>bcrypt</code>, or <code>PBKDF2</code>. These algorithms make brute-force and rainbow-table attacks\ncomputationally expensive.</p>\n<p>For non-sensitive use cases such as data integrity or fingerprinting, use a modern cryptographic hash function such as <code>SHA-256</code>,\n<code>SHA-512</code>, or <code>SHA-3</code>.</p>\n\n<p>The following noncompliant example uses a weak hashing algorithm that is vulnerable to collision and preimage attacks.</p>\n<h4>Noncompliant code example</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"noncompliant\">\nimport hashlib\nm = hashlib.md5() # Noncompliant\n</pre>\n<h4>Compliant solution</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"compliant\">\nimport hashlib\nm = hashlib.sha512()\n</pre>"
+     },
+     {
+      "key": "resources",
+      "content": "<h3>Documentation</h3>\n<ul>\n  <li>OWASP CheatSheet - <a href=\"https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html\">Password Storage Cheat\n  Sheet</a></li>\n</ul>\n<h3>Standards</h3>\n<ul>\n  <li>OWASP - <a href=\"https://owasp.org/Top10/A02_2021-Cryptographic_Failures/\">Top 10 2021 Category A2 - Cryptographic Failures</a></li>\n  <li>OWASP - <a href=\"https://github.com/OWASP/Top10/blob/master/2017/en/0xa3-sensitive-data-disclosure.md\">Top 10 2017 Category A3 - Sensitive Data\n  Exposure</a></li>\n  <li>OWASP - <a href=\"https://github.com/OWASP/Top10/blob/master/2017/en/0xa6-security-misconfiguration.md\">Top 10 2017 Category A6 - Security\n  Misconfiguration</a></li>\n  <li>CWE - <a href=\"https://cwe.mitre.org/data/definitions/1240\">CWE-1240 - Use of a Risky Cryptographic Primitive</a></li>\n</ul>"
+     },
+     {
+      "key": "root_cause",
+      "content": "<p>Cryptographic hash algorithms such as MD2, MD4, MD5, MD6, HAVAL-128, DSA (which uses SHA-1), RIPEMD, RIPEMD-128, RIPEMD-160, and SHA-1 are no\nlonger considered secure, because it is computationally feasible to find two different inputs that produce the same hash output — a collision. Message\nauthentication code (MAC) algorithms such as HMAC-MD5 or HMAC-SHA1 use these weak hash functions as building blocks and are likewise considered legacy\nalgorithms. When a weak hashing algorithm is used to protect sensitive data — such as storing passwords, generating security tokens, or verifying data\nintegrity — its weakness can be exploited to defeat that protection.</p>\n<h3>What is the potential impact?</h3>\n<h4>Breach of confidentiality</h4>\n<p>When weak hashing is used for password storage or security tokens, an attacker who obtains the hashed values can recover the original data more\neasily through brute force or precomputed (rainbow table) attacks.</p>\n<h4>Data integrity compromise</h4>\n<p>When weak hashing is used to verify the integrity of data or downloaded files, an attacker can craft a different input that produces the same hash,\nallowing them to substitute malicious content without detection.</p>"
+     }
+    ],
+    "educationPrinciples": [],
+    "updatedAt": "2026-11-26T22:32:18+0000",
+    "cleanCodeAttribute": "TRUSTWORTHY",
+    "cleanCodeAttributeCategory": "RESPONSIBLE",
+    "impacts": [
+     {
+      "softwareQuality": "SECURITY",
+      "severity": "HIGH"
+     }
+    ]
+   },
+   "actives": []
+  },
+  "python:S5445": {
+   "rule": {
+    "key": "python:S5445",
+    "repo": "python",
+    "name": "Insecure temporary file creation methods should not be used",
+    "createdAt": "2026-11-26T22:32:18+0000",
+    "severity": "CRITICAL",
+    "status": "READY",
+    "isTemplate": false,
+    "tags": [],
+    "sysTags": [
+     "cwe"
+    ],
+    "lang": "py",
+    "langName": "Python",
+    "params": [],
+    "defaultDebtRemFnType": "CONSTANT_ISSUE",
+    "debtRemFnType": "CONSTANT_ISSUE",
+    "type": "VULNERABILITY",
+    "defaultRemFnType": "CONSTANT_ISSUE",
+    "defaultRemFnBaseEffort": "10min",
+    "remFnType": "CONSTANT_ISSUE",
+    "remFnBaseEffort": "10min",
+    "remFnOverloaded": false,
+    "scope": "MAIN",
+    "isExternal": false,
+    "descriptionSections": [
+     {
+      "key": "how_to_fix",
+      "content": "<p>The following code example is vulnerable to a race condition attack because it creates a temporary file using an unsafe API function.</p>\n<h4>Noncompliant code example</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"noncompliant\">\nimport tempfile\n\nfilename = tempfile.mktemp() # Noncompliant\ntmp_file = open(filename, \"w+\")\n</pre>\n<h4>Compliant solution</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"compliant\">\nimport tempfile\n\ntmp_file1 = tempfile.NamedTemporaryFile(delete=False)\ntmp_file2 = tempfile.NamedTemporaryFile()\n</pre>\n<h3>How does this work?</h3>\n<p>Applications should create temporary files so that no third party can read or modify their content. It requires that the files' name, location, and\npermissions are carefully chosen and set. This can be achieved in multiple ways depending on the applications' technology stacks.</p>\n<h4>Use a secure API function</h4>\n<p>Temporary files handling APIs generally provide secure functions to create temporary files. In most cases, they operate in an atomical way,\ncreating and opening a file with a unique and unpredictable name in a single call. Those functions can often be used to replace less secure\nalternatives without requiring important development efforts.</p>\n<p>Here, the example compliant code uses the more secure <code>tempfile.NamedTemporaryFile</code> function to handle the temporary file creation.</p>\n<h4>Strong security controls</h4>\n<p>Temporary files can be created using unsafe functions and API as long as strong security controls are applied. Non-temporary file-handling\nfunctions and APIs can also be used for that purpose.</p>\n<p>In general, applications should ensure that attackers can not create a file before them. This turns into the following requirements when creating\nthe files:</p>\n<ul>\n  <li>Files should be created in a non-public directory.</li>\n  <li>File names should be unique.</li>\n  <li>File names should be unpredictable. They should be generated using a cryptographically secure random generator.</li>\n  <li>File creation should fail if a target file already exists.</li>\n</ul>\n<p>Moreover, when possible, it is recommended that applications destroy temporary files after they have finished using them.</p>"
+     },
+     {
+      "key": "introduction",
+      "content": "<p>Temporary files are considered insecurely created when the file existence check is performed separately from the actual file creation. Such a\nsituation can occur when creating temporary files using normal file handling functions or when using dedicated temporary file handling functions that\nare not atomic.</p>"
+     },
+     {
+      "key": "resources",
+      "content": "<h3>Documentation</h3>\n<ul>\n  <li><a href=\"https://owasp.org/www-community/vulnerabilities/Insecure_Temporary_File\">OWASP</a> - Insecure Temporary File</li>\n  <li><a href=\"https://docs.python.org/3/library/tempfile.html#deprecated-functions-and-variables\">Python documentation</a> - tempfile</li>\n</ul>\n<h3>Standards</h3>\n<ul>\n  <li>OWASP - <a href=\"https://owasp.org/Top10/A01_2021-Broken_Access_Control/\">Top 10 2021 Category A1 - Broken Access Control</a></li>\n  <li>CWE - <a href=\"https://cwe.mitre.org/data/definitions/377\">CWE-377 - Insecure Temporary File</a></li>\n  <li>CWE - <a href=\"https://cwe.mitre.org/data/definitions/379\">CWE-379 - Creation of Temporary File in Directory with Incorrect Permissions</a></li>\n  <li>STIG Viewer - <a href=\"https://stigviewer.com/stigs/application_security_and_development/2024-12-06/finding/V-222567\">Application Security and\n  Development: V-222567</a> - The application must not be vulnerable to race conditions.</li>\n</ul>"
+     },
+     {
+      "key": "root_cause",
+      "content": "<p>Creating temporary files in a non-atomic way introduces race condition issues in the application’s behavior. Indeed, a third party can create a\ngiven file between when the application chooses its name and when it creates it.</p>\n<p>In such a situation, the application might use a temporary file that it does not entirely control. In particular, this file’s permissions might be\ndifferent than expected. This can lead to trust boundary issues.</p>\n<h3>What is the potential impact?</h3>\n<p>Attackers with control over a temporary file used by a vulnerable application will be able to modify it in a way that will affect the application’s\nlogic. By changing this file’s Access Control List or other operating system-level properties, they could prevent the file from being deleted or\nemptied. They may also alter the file’s content before or while the application uses it.</p>\n<p>Depending on why and how the affected temporary files are used, the exploitation of a race condition in an application can have various\nconsequences. They can range from sensitive information disclosure to more serious application or hosting infrastructure compromise.</p>\n<h4>Information disclosure</h4>\n<p>Because attackers can control the permissions set on temporary files and prevent their removal, they can read what the application stores in them.\nThis might be especially critical if this information is sensitive.</p>\n<p>For example, an application might use temporary files to store users' session-related information. In such a case, attackers controlling those\nfiles can access session-stored information. This might allow them to take over authenticated users' identities and entitlements.</p>\n<h4>Attack surface extension</h4>\n<p>An application might use temporary files to store technical data for further reuse or as a communication channel between multiple components. In\nthat case, it might consider those files part of the trust boundaries and use their content without additional security validation or sanitation. In\nsuch a case, an attacker controlling the file content might use it as an attack vector for further compromise.</p>\n<p>For example, an application might store serialized data in temporary files for later use. In such a case, attackers controlling those files'\ncontent can change it in a way that will lead to an insecure deserialization exploitation. It might allow them to execute arbitrary code on the\napplication hosting server and take it over.</p>"
+     }
+    ],
+    "educationPrinciples": [],
+    "updatedAt": "2026-11-26T22:32:18+0000",
+    "cleanCodeAttribute": "COMPLETE",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "SECURITY",
+      "severity": "HIGH"
+     }
+    ]
+   },
+   "actives": []
+  },
+  "python:S8786": {
+   "rule": {
+    "key": "python:S8786",
+    "repo": "python",
+    "name": "Regular expressions should not cause non-linear backtracking",
+    "createdAt": "2026-11-26T22:32:18+0000",
+    "severity": "MAJOR",
+    "status": "READY",
+    "isTemplate": false,
+    "tags": [],
+    "sysTags": [
+     "regex",
+     "performance"
+    ],
+    "lang": "py",
+    "langName": "Python",
+    "params": [],
+    "defaultDebtRemFnType": "CONSTANT_ISSUE",
+    "debtRemFnType": "CONSTANT_ISSUE",
+    "type": "CODE_SMELL",
+    "defaultRemFnType": "CONSTANT_ISSUE",
+    "defaultRemFnBaseEffort": "20min",
+    "remFnType": "CONSTANT_ISSUE",
+    "remFnBaseEffort": "20min",
+    "remFnOverloaded": false,
+    "scope": "ALL",
+    "isExternal": false,
+    "descriptionSections": [
+     {
+      "key": "resources",
+      "content": "<h3>Articles &amp; blog posts</h3>\n<ul>\n  <li><a href=\"https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS\">owasp.org</a> - Regular expression Denial of\n  Service - ReDoS</li>\n  <li><a href=\"https://www.regular-expressions.info/catastrophic.html\">regular-expressions.info</a> - Runaway Regular Expressions: Catastrophic\n  Backtracking</li>\n</ul>\n<h3>Related rules</h3>\n<ul>\n  <li><a href='/coding_rules#rule_key=python%3AS5852'>S5852</a> - Regular expressions should not cause catastrophic backtracking</li>\n</ul>"
+     },
+     {
+      "key": "how_to_fix",
+      "content": "<p>To fix a regular expression with non-linear backtracking, consider the following strategies:</p>\n<ul>\n  <li>Replace <code>.</code> with negated character classes to exclude separators where applicable (e.g., <code><strong></strong></code><strong>\n  instead of <code>.</code></strong> before <code>,</code>).</li>\n  <li>Use bounded quantifiers such as <code>{1,5}</code> to limit repetitions.</li>\n  <li>Restructure alternations and quantifiers to eliminate ambiguity — avoid patterns where multiple alternatives can match the same character.</li>\n  <li>Use possessive quantifiers and atomic grouping (available since Python 3.11) to prevent the regex engine from keeping backtracking\n  positions.</li>\n</ul>\n\n<p>The following examples illustrate two distinct causes of non-linear backtracking. The first shows a pattern that is polynomial when unanchored:\nwithout a start anchor, the engine retries the pattern at every position, leading to quadratic evaluation time when there is no match. The second\nshows ambiguous alternation, which causes quadratic backtracking regardless of anchoring because multiple alternatives can match the same input in\ndifferent ways.</p>\n<h4>Noncompliant code example</h4>\n<pre data-diff-id=\"1\" data-diff-type=\"noncompliant\">\nimport re\n\nre.search(r\"a+b\", text)  # Noncompliant - polynomial backtracking when the pattern does not match\n</pre>\n<pre data-diff-id=\"2\" data-diff-type=\"noncompliant\">\nimport re\n\nre.search(r\"(a|aa)+\", text)  # Noncompliant - ambiguous alternation causes quadratic backtracking\n</pre>\n<h4>Compliant solution</h4>\n<p>Adding a start anchor prevents the engine from retrying at every position:</p>\n<pre data-diff-id=\"1\" data-diff-type=\"compliant\">\nimport re\n\nre.search(r\"^a+b\", text)  # Compliant - anchor eliminates redundant backtracking positions\n</pre>\n<p>Restructuring the alternation to eliminate the overlap removes the quadratic behavior:</p>\n<pre data-diff-id=\"2\" data-diff-type=\"compliant\">\nimport re\n\nre.search(r\"a+\", text)  # Compliant - unambiguous\n</pre>"
+     },
+     {
+      "key": "root_cause",
+      "content": "<p>Regular expression engines use backtracking to try all possible execution paths when evaluating a pattern against an input. In some cases, this\nleads to non-linear backtracking where the worst-case evaluation time grows polynomially (e.g., O(n²) or O(n³)) with the input size. While not as\nsevere as catastrophic backtracking, such patterns can significantly degrade application performance when processing large or untrusted inputs.</p>\n<p>This rule reports regular expressions that exhibit non-linear backtracking behavior.</p>"
+     },
+     {
+      "key": "introduction",
+      "content": "<p>Regular expression engines rely on backtracking to evaluate patterns against input. Certain regex patterns lead to non-linear backtracking, where\nthe evaluation time grows polynomially with input size.</p>"
+     }
+    ],
+    "educationPrinciples": [],
+    "updatedAt": "2026-11-26T22:32:18+0000",
+    "cleanCodeAttribute": "EFFICIENT",
+    "cleanCodeAttributeCategory": "INTENTIONAL",
+    "impacts": [
+     {
+      "softwareQuality": "RELIABILITY",
+      "severity": "MEDIUM"
+     }
+    ]
+   },
+   "actives": []
+  }
+ },
+ "measures": {
+  "component": {
+   "key": "bikecast",
+   "name": "bikecast",
+   "qualifier": "TRK",
+   "measures": [
+    {
+     "metric": "bugs",
+     "value": "4",
+     "bestValue": false
+    },
+    {
+     "metric": "code_smells",
+     "value": "1",
+     "bestValue": false
+    },
+    {
+     "metric": "ncloc",
+     "value": "1825"
+    },
+    {
+     "metric": "files",
+     "value": "28"
+    },
+    {
+     "metric": "vulnerabilities",
+     "value": "3",
+     "bestValue": false
+    },
+    {
+     "metric": "security_hotspots",
+     "value": "0",
+     "bestValue": true
+    }
+   ]
+  }
+ }
+}

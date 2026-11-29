@@ -1,0 +1,15 @@
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------
+bikecast/__init__.py         1      0      0      0   100%
+bikecast/__main__.py        35      0      6      0   100%
+bikecast/cli.py            108      0     36      0   100%
+bikecast/dataset.py         47      0      2      0   100%
+bikecast/errors.py          13      0      0      0   100%
+bikecast/features.py        60      0     14      0   100%
+bikecast/metrics.py         32      0     10      0   100%
+bikecast/models.py          60      0     10      0   100%
+bikecast/recommend.py       59      0     16      0   100%
+bikecast/service.py         79      0     10      0   100%
+bikecast/validation.py     154      0     86      0   100%
+--------------------------------------------------------------------
+TOTAL                      648      0    190      0   100%

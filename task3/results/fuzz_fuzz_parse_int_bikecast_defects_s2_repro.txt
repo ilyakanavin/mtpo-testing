@@ -1,0 +1,28 @@
+INPUT: '➑'
+
+ === Uncaught Python exception: ===
+ValueError: invalid literal for int() with base 10: '➑'
+Traceback (most recent call last):
+  File "/work/bikecast/fuzz/fuzz_parse_int.py", line 28, in TestOneInput
+    result = validation.parse_int(text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/bikecast/bikecast_defects/validation.py", line 45, in parse_int
+    return int(text)
+           ^^^^^^^^^
+ValueError: invalid literal for int() with base 10: '➑'
+
+INFO: Instrumenting bikecast_defects
+INFO: Instrumenting bikecast_defects.validation
+INFO: Instrumenting __future__
+INFO: Instrumenting datetime
+INFO: Instrumenting bikecast_defects.errors
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1660276119
+fuzz/fuzz_parse_int.py: Running 1 inputs 1 time(s) each.
+Running: /work/logs3/crashes/fuzz_parse_int_bikecast_defects_s2_crash-f9dee791245dd39bfbd7f7eb8256785280054664
+==17== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
