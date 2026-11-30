@@ -6,7 +6,7 @@ cd "$(dirname "$0")" || exit 1
 STAGE="${1:-all}"
 LOGS="../logs_mac"; mkdir -p "$LOGS"
 export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES PYTHONDONTWRITEBYTECODE=1
-BASE_PY="../../../bikeshare-forecast/.venv/bin/python"
+BASE_PY="../../../НИР2/код/bikeshare-forecast/.venv/bin/python"
 [ -x "$BASE_PY" ] || BASE_PY="$(command -v python3.12 || command -v python3)"
 
 echo "== 1. окружение"
