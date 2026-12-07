@@ -19,6 +19,7 @@ COLUMNS = """- trip_id: Int64, номер поездки
 - distance_m: Float64, расстояние в метрах
 - duration_s: Int64, длительность в секундах"""
 
+# ПРОМПТ: общий текст запроса к модели; для каждого средства подставляются свои вставки из SPEC
 _COMMON = """Ты пишешь код на Python. Нужна схема проверки качества данных для таблицы polars
 средствами библиотеки {lib}.
 
@@ -166,3 +167,10 @@ def run_attempts(provider, models, attempts, get_api_key, datasets, done=None, l
                     + (f"; ошибка обращения: {rec['call_error']}" if rec.get("call_error") else ""))
                 time.sleep(pause)
     return out
+
+
+if __name__ == "__main__":
+    # python bv_llm.py - напечатать оба запроса к модели
+    for name in SPEC:
+        print("=" * 30, name, "=" * 30)
+        print(build_prompt(name))

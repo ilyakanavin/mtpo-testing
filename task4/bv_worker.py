@@ -11,7 +11,7 @@ import time
 
 from bv_rules import COUNTED, STAGE_FRAMES, rule_ids
 
-RUNNERS = {"pandera": "bv_pandera", "dataframely": "bv_dataframely"}
+RUNNERS = {"pandera": "bv_pandera", "dataframely": "bv_dataframely", "gx": "bv_gx"}
 _MARK = "@@RESULT@@"
 
 
@@ -54,6 +54,9 @@ def measure(stage, tool, folder):
         out["ram_peak_mb"] = _ram_mb()
         if ram_before is not None:
             out["ram_delta_mb"] = out["ram_peak_mb"] - ram_before
+
+        # дополнительные замеры средства, если есть (у Great Expectations - время перевода в pandas)
+        out.update(getattr(runner, "EXTRA", {}))
 
         out["counts"] = {k: int(v) for k, v in counts.items() if v}
         out["unmapped"] = [n for n in native if not n.get("rule")]

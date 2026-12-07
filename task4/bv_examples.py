@@ -7,6 +7,7 @@ from datetime import datetime
 import polars as pl
 
 import bv_dataframely
+import bv_gx
 import bv_pandera
 from bv_rules import rule_ids
 
@@ -60,7 +61,7 @@ def demo_frames():
 
 def run_demo(log=print):
     frames, ids, ok = demo_frames(), rule_ids("T"), True
-    for runner in (bv_pandera, bv_dataframely):
+    for runner in (bv_pandera, bv_dataframely, bv_gx):
         counts, _native = runner.validate(runner.build_schemas("T", frames), frames, ids)
         same = counts == DEMO_EXPECTED
         ok &= same
@@ -120,6 +121,34 @@ def _house_pandera(df):
     return counts
 
 
+def _house_gx(df):
+    import great_expectations.expectations as gxe
+
+    # в Great Expectations нет ожидания с произвольным выражением по строке,
+    # поэтому отношение и число домов с тем же индексом считаем заранее отдельными столбцами
+    table = df.with_columns(
+        (pl.col("num_bathrooms") / pl.col("num_bedrooms")).alias("ratio"),
+        pl.len().over("zip_code").alias("zip_count"),
+    ).to_pandas()
+    names = {
+        "expect_column_values_to_be_between|ratio": "reasonable_bathroom_to_bedroom_ratio",
+        "expect_column_values_to_be_between|zip_count": "minimum_zip_code_count",
+        "expect_column_value_lengths_to_be_between|zip_code": "zip_code|min_length",
+        "expect_column_values_to_not_be_null|num_bedrooms": "num_bedrooms|nullability",
+    }
+    suite = bv_gx._suite("houses", [
+        gxe.ExpectColumnValuesToBeBetween(column="ratio", min_value=1 / 3, max_value=3),
+        gxe.ExpectColumnValuesToBeBetween(column="zip_count", min_value=2),
+        gxe.ExpectColumnValueLengthsToBeBetween(column="zip_code", min_value=3),
+        gxe.ExpectColumnValuesToNotBeNull(column="num_bedrooms"),
+    ])
+    counts = {}
+    for config, n in bv_gx.run_suite("houses", suite, table):
+        if n:
+            counts[names[f"{config.type}|{config.kwargs.get('column')}"]] = n
+    return counts
+
+
 def run_reference(log=print):
     cols = list(zip(*HOUSES))
     df = pl.DataFrame({
@@ -129,7 +158,7 @@ def run_reference(log=print):
         "price": pl.Series("price", list(cols[3]), dtype=pl.Float64),
     })
     ok = True
-    for name, fn in (("dataframely", _house_dataframely), ("pandera", _house_pandera)):
+    for name, fn in (("dataframely", _house_dataframely), ("pandera", _house_pandera), ("gx", _house_gx)):
         counts = fn(df)
         same = counts == HOUSES_EXPECTED
         ok &= same

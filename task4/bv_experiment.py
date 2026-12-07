@@ -9,7 +9,7 @@ import bv_reference
 from bv_rules import COUNTED
 from bv_worker import run_worker
 
-TOOLS = ["pandera", "dataframely"]
+TOOLS = ["pandera", "dataframely", "gx"]
 
 # 8 веток STG (этап E): (имя, действия, сколько записей портить)
 STG_BRANCHES = [
@@ -55,7 +55,7 @@ class Experiment:
         return os.path.join(self.work_dir, stage, dataset)
 
     def check(self, dataset, kind, stage, frames, repeats, info=None, keep=False):
-        # гоняем оба средства repeats раз и сверяем с эталоном
+        # гоняем все средства repeats раз и сверяем с эталоном
         todo = [(tool, rep) for rep in range(1, repeats + 1) for tool in TOOLS
                 if (dataset, stage, tool, rep) not in self._done]
         if not todo:

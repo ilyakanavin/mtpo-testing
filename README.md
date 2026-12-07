@@ -8,7 +8,7 @@
 | `task1` | Разработка кода через модульное тестирование | консольное приложение `bikecast`, модульные тесты (pytest, PyHamcrest, unittest.mock), журналы покрытия и мутационного тестирования (mutmut) |
 | `task2` | Разработка кода через тестирование поведения | то же приложение, сценарии Gherkin (pytest-bdd), нагрузочные эксперименты |
 | `task3` | Статический и динамический анализ | фаззинг (Atheris), статический анализ (Bandit, SonarQube), копия пакета с внесёнными дефектами |
-| `task4` | Сравнение средств валидации данных Pandera и Dataframely | ноутбук для Google Colab и его модули |
+| `task4` | Сравнение средств валидации данных Pandera, Dataframely и Great Expectations | ноутбук для Google Colab, его модули и `requirements.txt` |
 
 Каждая папка совпадает с архивом кода, сданным по соответствующей работе. Работы 2 и 3 продолжают работу 1, поэтому приложение `bikecast` в них повторяется.
 
@@ -22,4 +22,4 @@ pip install -r requirements-dev.txt
 pytest -m "not ml" -q
 ```
 
-Работа 4: открыть ноутбук из `task4` в Google Colab и выполнить все ячейки. Выполненный ноутбук с сохранённым выводом: https://colab.research.google.com/drive/175sQVH3jPYATiwKaAhH7IzoJR4pwJE8g . Данные - открытые данные HSL о поездках городского велопроката, https://dev.hsl.fi/citybikes/ (CC BY 4.0). Ключи для обращения к LLM кладутся в файл `api_keys.py` по образцу `api_keys.example.py`.
+Работа 4: открыть ноутбук из `task4` в Google Colab и выполнить все ячейки. Выполненный ноутбук с сохранённым выводом: https://colab.research.google.com/drive/1dw7bJFKsCZosAp4DRiV3mWPkl7tB20SP . Данные - открытые данные HSL о поездках городского велопроката, https://dev.hsl.fi/citybikes/ (CC BY 4.0). Ключи для обращения к LLM кладутся в файл `api_keys.py` по образцу `api_keys.example.py`.
